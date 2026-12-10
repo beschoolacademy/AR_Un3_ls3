@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>be;school | مدرسة البرمجة - الدرس 3-3: أساسيات تقنية الواجهة الأمامية</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beschool: {
+                            orange: '#FF5500',
+                            orangeDark: '#E04A00',
+                            orangeLight: '#FFF4ED',
+                            navy: '#0B1B48',
+                            navyLight: '#14285D',
+                            navyDark: '#07112E',
+                            slate: '#334155',
+                            muted: '#64748B',
+                            border: '#E2E8F0',
+                            bg: '#F8FAFC',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0B1B48;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5500;
+        }
+
+        .main-top-tab {
+            position: relative;
+            transition: all 0.25s ease;
+        }
+        .main-top-tab.active {
+            color: #FF5500;
+            background-color: #FFFFFF;
+            border-bottom: 3.5px solid #FF5500;
+            font-weight: 800;
+        }
+        .main-top-tab:not(.active) {
+            color: #64748B;
+            background-color: transparent;
+            border-bottom: 3.5px solid transparent;
+        }
+        .main-top-tab:not(.active):hover {
+            color: #0B1B48;
+            background-color: #F1F5F9;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+<body class="min-h-screen bg-slate-900 antialiased selection:bg-orange-500 selection:text-white font-sans">
+
+    <!-- 1. الشاشة الافتتاحية الأولى (#screen-landing) -->
+    <div id="screen-landing" class="min-h-screen flex flex-col bg-[#0d1527] fade-in">
+        <div class="w-full bg-[#0d1527] text-white px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
+            <button onclick="window.close()" class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="إغلاق">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <span class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">
+                مراجعة الدرس 3-3 - Be School
+            </span>
+            <button class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="خيارات">
+                <i class="fa-solid fa-ellipsis text-sm"></i>
+            </button>
+        </div>
+
+        <div class="bg-gradient-to-b from-white via-orange-50/20 to-white pt-10 pb-12 px-4 sm:px-6 text-center border-b border-slate-200/60">
+            <div class="max-w-md mx-auto space-y-4">
+                <div class="inline-flex flex-col items-center select-none">
+                    <div dir="ltr" class="flex items-baseline font-black text-4xl sm:text-5xl tracking-tight leading-none">
+                        <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                    </div>
+                    <span class="text-sm font-black text-beschool-navy tracking-wider mt-1.5">مدرسة البرمجة</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1B48] leading-tight pt-2">
+                    منصة Be School للمراجعة التفاعلية
+                </h1>
+                <p class="text-xs text-slate-500 font-bold max-w-xs mx-auto">
+                    البرمجة والذكاء الاصطناعي • الصف الثاني الثانوي 2026/2027
+                </p>
+            </div>
+        </div>
+
+        <div class="flex-grow flex flex-col justify-center max-w-md w-full mx-auto px-4 py-8 space-y-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 text-center space-y-4">
+                <div class="inline-flex items-center gap-1.5 bg-orange-100 text-beschool-orange px-3 py-1 rounded-full text-xs font-black">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>الوحدة الثالثة: تطبيقات الويب • الدرس 3-3</span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-beschool-navy leading-snug">
+                    أساسيات تقنية الواجهة الأمامية
+                </h2>
+
+                <p class="text-xs text-slate-500 leading-relaxed font-medium">
+                    أدوار HTML وCSS وJavaScript (البنية، المظهر، السلوك)، HTML الدلالية، التصميم المتجاوب، وأطر العمل React وVue وNext.js.
+                </p>
+
+                <div class="pt-2">
+                    <button onclick="goToNameEntryScreen()" class="w-full py-3.5 px-6 rounded-2xl bg-beschool-orange hover:bg-beschool-orangeDark text-white font-black text-base shadow-lg shadow-orange-500/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <span>ابدأ المراجعة</span>
+                        <span class="text-lg">🎯</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-md text-center">
+                <p class="text-[11px] sm:text-xs text-slate-600 font-bold leading-relaxed">
+                    مرحباً بك في الدرس الثالث من الوحدة الثالثة لمادة البرمجة والذكاء الاصطناعي.
+                </p>
+            </div>
+        </div>
+
+        <div class="py-4 text-center text-[11px] text-slate-400">
+            be;school © مدرسة البرمجة 2026/2027
+        </div>
+    </div>
+
+    <!-- 2. شاشة تسجيل اسم الطالب (#screen-name-entry) -->
+    <div id="screen-name-entry" class="hidden min-h-screen flex flex-col bg-[#0d1527] fade-in">
+        <div class="w-full bg-[#0d1527] text-white px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
+            <button onclick="goToLandingScreen()" class="w-9 h-9 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center transition" title="رجوع">
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+            <span class="text-xs sm:text-sm font-bold text-slate-200">
+                تسجيل اسم الطالب
+            </span>
+            <div class="w-9"></div>
+        </div>
+
+        <div class="flex-grow flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-100 text-beschool-orange mx-auto flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-beschool-navy">
+                        سجل اسمك للمتابعة
+                    </h3>
+                    <p class="text-xs text-slate-500 font-medium">
+                        أدخل اسمك لعرض نتيجتك وتقييمك في اختبار أساسيات تقنية الواجهة الأمامية (50 سؤالاً)
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-right">
+                    <label for="studentNameInput" class="block text-xs font-black text-beschool-navy">
+                        اسم الطالب / الطالبة:
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="studentNameInput"
+                            dir="rtl"
+                            placeholder="اكتب اسمك هنا..."
+                            maxlength="40"
+                            onkeypress="if(event.key === 'Enter') startPlatformWithStudentName()"
+                            class="w-full py-3.5 pr-11 pl-4 rounded-xl border-2 border-slate-200 focus:border-beschool-orange focus:outline-none text-sm font-bold text-beschool-navy placeholder:text-slate-400 transition"
+                        />
+                        <i class="fa-regular fa-id-card absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                    <div id="nameErrorAlert" class="hidden text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>يرجى إدخال اسمك للمتابعة!</span>
+                    </div>
+                </div>
+
+                <button onclick="startPlatformWithStudentName()" class="w-full py-3.5 px-6 rounded-2xl bg-beschool-orange hover:bg-beschool-orangeDark text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <span>دخول المنصة والمراجعة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. المنصة التعليمية الرئيسية (#screen-main-platform) -->
+    <div id="screen-main-platform" class="hidden min-h-screen flex flex-col bg-[#F8FAFC] fade-in">
+        <header class="sticky top-0 z-50 bg-white border-b border-beschool-border shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="h-20 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col select-none cursor-pointer group items-center sm:items-start" onclick="switchNavTab('study')">
+                            <div dir="ltr" class="flex items-baseline font-black text-3xl sm:text-4xl tracking-tight leading-none">
+                                <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-black text-beschool-navy tracking-wider mt-1 text-center w-full group-hover:text-beschool-orange transition-colors">مدرسة البرمجة</span>
+                        </div>
+                        <div class="hidden md:block h-10 w-px bg-beschool-border mr-2"></div>
+                        <div class="hidden md:flex flex-col">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-orange-50 text-beschool-orange border border-orange-200/80 w-fit">
+                                <i class="fa-solid fa-graduation-cap text-[10px]"></i>
+                                منهج الحاسب والذكاء الاصطناعي 2026/2027
+                            </span>
+                            <span class="text-xs font-bold text-beschool-slate mt-1">الصف الثاني الثانوي • الوحدة الثالثة: تطبيقات الويب</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="flex items-center gap-2 bg-orange-50/80 border border-orange-200 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-user-check text-beschool-orange text-xs"></i>
+                            <span id="headerStudentName" class="text-xs font-black text-beschool-navy max-w-[110px] sm:max-w-xs truncate">
+                                طالب Be School
+                            </span>
+                        </div>
+                        <button onclick="exitToLanding()" title="خروج" class="p-2.5 rounded-xl border border-beschool-border hover:bg-rose-50 hover:text-rose-600 text-beschool-slate text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                            <span class="hidden sm:inline">خروج</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-beschool-border">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav class="flex items-center justify-center sm:justify-start gap-1 sm:gap-3 text-xs sm:text-base font-bold overflow-x-auto py-1">
+                        <button id="tabNav-study" onclick="switchNavTab('study')" class="main-top-tab active flex-1 sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-book-open text-sm sm:text-base"></i>
+                            <span>1. الشرح التفاعلي</span>
+                        </button>
+                        <button id="tabNav-revision" onclick="switchNavTab('revision')" class="main-top-tab flex-1 sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-layer-group text-sm sm:text-base"></i>
+                            <span>2. المراجعة السريعة</span>
+                        </button>
+                        <button id="tabNav-book-solutions" onclick="switchNavTab('book-solutions')" class="main-top-tab flex-1 sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-book-bookmark text-sm sm:text-base text-beschool-orange"></i>
+                            <span>3. حل تمارين الكتاب</span>
+                        </button>
+                        <button id="tabNav-questions" onclick="switchNavTab('questions')" class="main-top-tab flex-1 sm:flex-initial py-3 px-3 sm:px-5 rounded-t-xl flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-circle-question text-sm sm:text-base"></i>
+                            <span>4. الاختبار (50 سؤالاً)</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+            <!-- Banner Header -->
+            <div class="bg-white rounded-2xl p-5 sm:p-7 border border-beschool-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 text-xs font-bold text-beschool-muted">
+                        <span>الوحدة الثالثة: تطبيقات الويب</span>
+                        <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                        <span class="text-beschool-orange font-black">الدرس 3-3</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-beschool-navy">
+                        أساسيات تقنية الواجهة الأمامية
+                    </h1>
+                    <p class="text-xs sm:text-sm text-beschool-muted">
+                        إزاي HTML وCSS وJavaScript بيبنوا الصفحة مع بعض؟ وإيه اللي بيخلي الواجهة الحديثة ذات معنى ومتجاوبة وأسرع في البناء؟
+                    </p>
+                </div>
+                <button onclick="switchNavTab('questions')" class="px-5 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-black flex items-center gap-2 shadow-xs transition shrink-0">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>دخول الاختبار (50 سؤالاً)</span>
+                </button>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 1. تبويب الشرح (STUDY TAB) -->
+            <!-- ========================================================================= -->
+            <div id="pane-study" class="space-y-6">
+                <!-- فكرة مدخل الدرس -->
+                <div class="bg-gradient-to-r from-beschool-navy via-beschool-navyLight to-[#1e3a8a] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-beschool-orange text-white shadow-xs">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <span>الفكرة الأساسية للدرس: الهيكل + الديكور + الكهرباء = مبنى شغال!</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl lg:text-3xl font-black leading-snug">
+                            أي صفحة ويب بتفتحها فيها <span class="text-orange-300">3 تقنيات</span> شغالين مع بعض: واحدة بتبني، وواحدة بتزوّق، وواحدة بتخلّي الصفحة ترد عليك.
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">
+                            <strong class="text-white">HTML</strong> بتبني الهيكل (العناوين والفقرات والروابط) زي هيكل المبنى، و<strong class="text-white">CSS</strong> بتضيف المظهر (الألوان والتخطيط والخطوط) زي التصميم الداخلي، و<strong class="text-white">JavaScript</strong> بتضيف السلوك التفاعلي (مربع بحث بيستجيب، زر بيعد، شاشة بتحدّث بياناتها). والواجهة الأمامية (Frontend) الحديثة بتروح لأبعد من كده: بتخلي الصفحات <strong class="text-white">ذات دلالة واضحة</strong>، و<strong class="text-white">بتتكيف</strong> مع أحجام الشاشات، و<strong class="text-white">أسرع</strong> في التطوير.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-circle-question text-beschool-orange ml-1"></i>
+                            السؤال الرئيسي: كيف تعمل HTML وCSS وJavaScript معاً لبناء صفحة ويب، وما الذي يجعل الواجهة الأمامية الحديثة ذات معنى وقابلة للتكيف وفعّالة في البناء؟
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أهداف التعلم -->
+                <div class="bg-white rounded-2xl p-5 border border-beschool-border shadow-xs space-y-3">
+                    <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-flag-checkered ml-1 text-beschool-orange"></i> أهداف التعلم: في نهاية الدرس هتقدر...</strong>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 font-bold">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>تشرح الأدوار المميزة لكل من HTML وCSS وJavaScript في بناء صفحة الويب.</span></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>تشرح كيف تسهم HTML الدلالية (Semantic HTML) والتصميم المتجاوب وأطر العمل في تحسين الواجهة الأمامية الحديثة.</span></div>
+                    </div>
+                </div>
+
+                <!-- خريطة الدرس -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-orange-100 text-beschool-orange flex items-center justify-center text-lg"><i class="fa-solid fa-cubes"></i></div>
+                        <strong class="block text-beschool-navy font-black">HTML / CSS / JS</strong>
+                        <span class="text-beschool-muted font-bold">البنية • المظهر • السلوك</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg"><i class="fa-solid fa-tags"></i></div>
+                        <strong class="block text-beschool-navy font-black">HTML الدلالية</strong>
+                        <span class="text-beschool-muted font-bold">إمكانية الوصول / SEO</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <strong class="block text-beschool-navy font-black">التصميم المتجاوب</strong>
+                        <span class="text-beschool-muted font-bold">كل شاشة ليها عرضها</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-beschool-border shadow-xs space-y-1">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg"><i class="fa-solid fa-layer-group"></i></div>
+                        <strong class="block text-beschool-navy font-black">أطر العمل</strong>
+                        <span class="text-beschool-muted font-bold">React • Vue • Next.js</span>
+                    </div>
+                </div>
+
+                <!-- المحور الأول: أدوار HTML وCSS وJavaScript -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">المحور الأول</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">أدوار HTML وCSS وJavaScript: البنية • المظهر • السلوك</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">الشكل 3.3.1 في الكتاب</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-orange-50/60 border-2 border-orange-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-beschool-navy">ملحوظة مهمة:</strong> HTML يبني الهيكل، وCSS يضيف التنسيق، وJS يضيف السلوك التفاعلي. التقنيات الثلاثة بتأدي أدواراً مختلفة في كثير من صفحات الويب، <strong class="text-rose-700">وليس من الضروري أن تستخدم الصفحة الثلاثة كلها معاً</strong>؛ فممكن الصفحة تستخدم HTML وحده، أو HTML مع CSS وJavaScript بحسب الوظائف اللي محتاجاها.
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="p-5 rounded-2xl bg-orange-50/60 border-2 border-orange-200 space-y-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black bg-orange-200 text-orange-900 px-2.5 py-0.5 rounded">HTML • البنية</span>
+                                <i class="fa-solid fa-building text-beschool-orange text-lg"></i>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">يحدد <strong>بنية (هيكل)</strong> صفحة الويب. يصف عناصر مثل <strong>العناوين والفقرات والصور والروابط</strong>.</p>
+                            <p class="text-[11px] font-black text-orange-900"><i class="fa-solid fa-equals ml-1"></i> التشبيه: هيكل مبنى</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-blue-50/60 border-2 border-blue-200 space-y-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black bg-blue-200 text-blue-900 px-2.5 py-0.5 rounded">CSS • المظهر</span>
+                                <i class="fa-solid fa-paint-roller text-blue-700 text-lg"></i>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">يحدد <strong>مظهر</strong> صفحة الويب: <strong>الألوان، التخطيط، الحجم، الخطوط</strong>... إلخ.</p>
+                            <p class="text-[11px] font-black text-blue-900"><i class="fa-solid fa-equals ml-1"></i> التشبيه: الديكور الداخلي والخارجي لمبنى</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 border-2 border-emerald-200 space-y-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded">JavaScript • السلوك</span>
+                                <i class="fa-solid fa-bolt text-emerald-700 text-lg"></i>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">يضيف <strong>السلوك والتفاعلية</strong>: يفعّل الاستجابات عند الضغط على الأزرار، و<strong>تحديث جزء فقط من الشاشة</strong>.</p>
+                            <p class="text-[11px] font-black text-emerald-900"><i class="fa-solid fa-equals ml-1"></i> التشبيه: أنظمة الكهرباء والسباكة في مبنى</p>
+                        </div>
+                    </div>
+
+                    <!-- مختبر الطبقات -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-4">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-flask ml-1 text-beschool-orange"></i> مختبر الطبقات: شغّل وطفّي كل تقنية وشوف صفحة «مكتبة المدرسة» بتتغير إزاي</strong>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button id="layerBtn-html" onclick="toggleLayer('html')" class="px-3 py-2 rounded-xl border-2 font-black transition"></button>
+                            <button id="layerBtn-css" onclick="toggleLayer('css')" class="px-3 py-2 rounded-xl border-2 font-black transition"></button>
+                            <button id="layerBtn-js" onclick="toggleLayer('js')" class="px-3 py-2 rounded-xl border-2 font-black transition"></button>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                            <div class="lg:col-span-3 rounded-2xl border-2 border-slate-300 bg-white overflow-hidden">
+                                <div class="px-3 py-1.5 bg-slate-200 text-[10px] font-mono text-slate-600 flex items-center gap-1.5" dir="ltr"><span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="mr-2">school-library.html</span></div>
+                                <div id="layerPreview" class="p-4 min-h-[220px] text-right"></div>
+                            </div>
+                            <div id="layerExplain" class="lg:col-span-2 p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed font-bold"></div>
+                        </div>
+                    </div>
+
+                    <!-- مختبر التصنيف -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-3">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-hand-pointer ml-1 text-beschool-orange"></i> مختبر سريع: اضغط على كل مهمة واعرف أنهي تقنية مسؤولة عنها</strong>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                            <button onclick="checkTechItem(this, 'html', 'وصف بنية العناوين والفقرات = هيكل الصفحة.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">وصف بنية العناوين والفقرات</button>
+                            <button onclick="checkTechItem(this, 'css', 'تغيير لون النص وحجمه = مظهر.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">تغيير لون النص وحجمه</button>
+                            <button onclick="checkTechItem(this, 'js', 'تحديث جزء من الشاشة عند الضغط على زر = سلوك تفاعلي.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">تحديث جزء من الشاشة عند الضغط على زر</button>
+                            <button onclick="checkTechItem(this, 'html', 'وضع الصور والروابط عناصر في هيكل الصفحة.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">وضع الصور والروابط</button>
+                            <button onclick="checkTechItem(this, 'css', 'لون خلفية الصفحة كلها = مظهر.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">تحديد لون خلفية الصفحة بأكملها</button>
+                            <button onclick="checkTechItem(this, 'js', 'فحص المدخلات أثناء ما المستخدم بيكتب أو قبل الإرسال = سلوك.')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-beschool-navy text-right hover:bg-slate-100 transition">التحقق من صحة المحتويات المُدخلة في نموذج</button>
+                        </div>
+                        <div id="techFeedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 font-bold">اختر مهمة لتظهر النتيجة هنا.</div>
+                    </div>
+                </div>
+
+                <!-- المحور الثاني: HTML الدلالية -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">المحور الثاني</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">HTML الدلالية (Semantic HTML)</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">عناصر بتقول وظيفتها</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-blue-50/60 border-2 border-blue-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-beschool-navy">HTML الدلالية:</strong> استخدام عناصر <strong>توضح وظيفة أجزاء الصفحة</strong>، مثل <code dir="ltr" class="font-mono font-black text-beschool-orange">&lt;header&gt;</code> في أعلى الصفحة، و<code dir="ltr" class="font-mono font-black text-beschool-orange">&lt;nav&gt;</code> للتنقل، و<code dir="ltr" class="font-mono font-black text-beschool-orange">&lt;main&gt;</code> للمحتوى الرئيسي، و<code dir="ltr" class="font-mono font-black text-beschool-orange">&lt;footer&gt;</code> في أسفل الصفحة.
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-white border-2 border-orange-200 space-y-1.5 text-right">
+                            <div class="flex items-center gap-2 font-black text-beschool-navy"><span class="inline-flex w-6 h-6 rounded-full bg-beschool-orange text-white items-center justify-center font-mono text-xs">1</span> إمكانية الوصول (Accessibility)</div>
+                            <p class="text-slate-600 leading-relaxed">تساعد <strong>قارئ الشاشة</strong> على فهم بنية الصفحة والتنقل فيها، <strong class="text-rose-700">مع الحاجة إلى ممارسات وصول أخرى أيضاً</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border-2 border-blue-200 space-y-1.5 text-right">
+                            <div class="flex items-center gap-2 font-black text-beschool-navy"><span class="inline-flex w-6 h-6 rounded-full bg-blue-600 text-white items-center justify-center font-mono text-xs">2</span> فهم محركات البحث (SEO)</div>
+                            <p class="text-slate-600 leading-relaxed">قد تساعد <strong>محركات البحث</strong> على فهم بنية المحتوى بصورة أفضل، <strong class="text-rose-700">لكنها لا تضمن ترتيباً أعلى</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] sm:text-xs text-slate-700">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-beschool-navy">إمكانية الوصول (Accessibility):</strong> تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدامها، بمن فيهم ذوو الإعاقة.</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-beschool-navy">SEO (تحسين محركات البحث):</strong> ممارسات تجعل الصفحة أيسر في الفهرسة والظهور في نتائج البحث.</div>
+                    </div>
+
+                    <!-- محاكي قارئ الشاشة -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-4">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-ear-listen ml-1 text-beschool-orange"></i> محاكي قارئ الشاشة: نفس الصفحة مكتوبة بطريقتين — اضغط على أي جزء واسمع «قارئ الشاشة» بيفهم إيه</strong>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button id="semBtn-div" onclick="setSemMode('div')" class="px-3 py-2 rounded-xl border-2 font-black transition">صناديق عادية &lt;div&gt;</button>
+                            <button id="semBtn-sem" onclick="setSemMode('sem')" class="px-3 py-2 rounded-xl border-2 font-black transition">عناصر دلالية</button>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div id="semPage" class="rounded-2xl border-2 border-slate-300 bg-white p-2 space-y-1.5 text-xs" dir="rtl"></div>
+                            <div class="space-y-2">
+                                <div id="semCode" dir="ltr" class="p-3 rounded-xl bg-[#0d1527] text-[11px] font-mono text-slate-200 leading-relaxed text-left min-h-[110px]"></div>
+                                <div id="semSpeak" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-bold leading-relaxed text-right min-h-[64px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحور الثالث: التصميم المتجاوب -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">المحور الثالث</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">التصميم المتجاوب (Responsive Design)</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">يعيد تنسيق العرض لكل شاشة</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 border-2 border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong class="text-beschool-navy">التصميم المتجاوب:</strong> مفهوم تصميمي <strong>يُضبط فيه التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة</strong> مثل أجهزة الكمبيوتر والهواتف الذكية والأجهزة اللوحية.</p>
+                        <p>• يساعد الصفحة على <strong>التكيف</strong> مع أحجام الشاشات المختلفة و<strong>تحسين سهولة استخدامها</strong>.</p>
+                        <p>• كثير من الناس بيستخدموا الويب من الموبايل، لذلك المطورين بيراعوا الشاشات الصغيرة من بداية التصميم، ويسمى ذلك أحياناً <strong class="text-emerald-800">نهج الأولوية للجوال (Mobile First)</strong>.</p>
+                    </div>
+
+                    <!-- محاكي الشاشات -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-4">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-display ml-1 text-beschool-orange"></i> محاكي الشاشات: اختار الجهاز، وقارن الصفحة المتجاوبة بالصفحة الثابتة</strong>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <button id="devBtn-desktop" onclick="setDevice('desktop')" class="px-3 py-2 rounded-xl border-2 font-black transition"><i class="fa-solid fa-desktop ml-1"></i> كمبيوتر</button>
+                            <button id="devBtn-tablet" onclick="setDevice('tablet')" class="px-3 py-2 rounded-xl border-2 font-black transition"><i class="fa-solid fa-tablet-screen-button ml-1"></i> جهاز لوحي</button>
+                            <button id="devBtn-phone" onclick="setDevice('phone')" class="px-3 py-2 rounded-xl border-2 font-black transition"><i class="fa-solid fa-mobile-screen-button ml-1"></i> هاتف</button>
+                            <label class="mr-auto flex items-center gap-2 font-black text-beschool-navy cursor-pointer"><input id="respToggle" type="checkbox" checked onchange="renderDevice()" class="w-4 h-4 accent-orange-500"> التصميم المتجاوب مُفعّل</label>
+                        </div>
+                        <div class="rounded-2xl bg-slate-200/70 p-3 overflow-hidden">
+                            <div id="devFrame" class="mx-auto bg-white rounded-xl border-4 border-slate-700 overflow-hidden transition-all duration-500"></div>
+                        </div>
+                        <div id="devExplain" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-bold leading-relaxed text-right"></div>
+                    </div>
+                </div>
+
+                <!-- المحور الرابع: أطر العمل -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">المحور الرابع</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">أطر العمل (Frameworks) والمكتبات</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted hidden sm:inline">ما تبنيش كل حاجة من الصفر</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-purple-50/60 border-2 border-purple-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong class="text-beschool-navy">إطار العمل:</strong> بنية توفر <strong>مسبقاً وظائف ومكونات شائعة الاستخدام</strong>، وذلك لجعل عملية تطوير تطبيقات الويب <strong>أكثر كفاءة</strong>.</p>
+                        <p>• عند استخدام إطار عمل، <strong>لا يحتاج المطورون إلى كتابة كامل الكود البرمجي من الصفر</strong>، ويمكنهم التطوير بكفاءة أكبر.</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
+                            <thead class="bg-slate-100 text-beschool-navy font-black border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">المكتبة / إطار العمل</th>
+                                    <th class="p-3">الخصائص</th>
+                                    <th class="p-3">احفظها كده</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-beschool-navy bg-sky-50/60 whitespace-nowrap font-mono" dir="ltr">React</td>
+                                    <td class="p-3">مكتبة JavaScript لبناء واجهات المستخدم من <strong>مكونات قابلة لإعادة الاستخدام</strong> وتحديثها عند تغير البيانات.</td>
+                                    <td class="p-3 font-bold text-sky-800">مكتبة • مكونات</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-beschool-navy bg-emerald-50/60 whitespace-nowrap font-mono" dir="ltr">Vue</td>
+                                    <td class="p-3">له <strong>بنية بسيطة</strong> ويتيح بناء تطبيقات الويب <strong>تدريجياً</strong> بدءاً من ميزات صغيرة.</td>
+                                    <td class="p-3 font-bold text-emerald-800">بسيط • تدريجي</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-3 font-black text-beschool-navy bg-slate-100 whitespace-nowrap font-mono" dir="ltr">Next.js</td>
+                                    <td class="p-3">إطار <strong>مبني على React</strong> لبناء تطبيقات ويب، ويوفر <strong>التوجيه</strong> وطرقاً مختلفة لعرض الصفحات والعمل على <strong>الخادم والعميل</strong>.</td>
+                                    <td class="p-3 font-bold text-slate-800">مبني على React • توجيه</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- مختبر المكونات -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-beschool-border space-y-4">
+                        <strong class="block text-beschool-navy font-black text-sm"><i class="fa-solid fa-puzzle-piece ml-1 text-beschool-orange"></i> مختبر المكونات: كارت كتاب واحد بيتكرر بعدد الكتب — قارن مجهود «من الصفر» بمجهود «المكوّن»</strong>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+                            <div class="space-y-3 text-right">
+                                <label class="block font-bold text-beschool-navy">عدد الكتب في القائمة: <span id="compCountVal" class="font-mono text-beschool-orange"></span>
+                                    <input id="compCount" type="range" min="1" max="12" step="1" value="4" oninput="updateComponents()" class="w-full accent-orange-500">
+                                </label>
+                                <div dir="ltr" class="p-3 rounded-xl bg-[#0d1527] text-[11px] font-mono text-slate-200 leading-relaxed text-left">
+                                    <span class="text-slate-400">// مكوّن واحد يُكتب مرة واحدة</span><br>
+                                    <span class="text-sky-300">function</span> <span class="text-amber-300">BookCard</span>({ title, author }) {<br>
+                                    &nbsp;&nbsp;<span class="text-sky-300">return</span> &lt;<span class="text-emerald-300">article</span>&gt;&lt;h3&gt;{title}&lt;/h3&gt;&lt;p&gt;{author}&lt;/p&gt;&lt;/<span class="text-emerald-300">article</span>&gt;;<br>
+                                    }<br>
+                                    <span class="text-slate-400">// ويُعاد استخدامه لكل كتاب</span><br>
+                                    books.map(b =&gt; &lt;<span class="text-amber-300">BookCard</span> {...b} /&gt;)
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-center">
+                                    <div class="p-3 rounded-xl bg-white border-2 border-rose-200"><span class="block text-[10px] font-black text-beschool-muted">من الصفر (تكرار يدوي)</span><strong id="compScratch" class="block text-lg font-black text-rose-600 font-mono"></strong></div>
+                                    <div class="p-3 rounded-xl bg-white border-2 border-emerald-200"><span class="block text-[10px] font-black text-beschool-muted">بمكوّن قابل لإعادة الاستخدام</span><strong id="compReuse" class="block text-lg font-black text-emerald-700 font-mono"></strong></div>
+                                </div>
+                                <button onclick="changeCardStyle()" class="w-full py-2 rounded-xl bg-beschool-navy hover:bg-beschool-navyLight text-white font-black transition"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i> عدّل المكوّن مرة واحدة (غيّر شكل الكارت)</button>
+                            </div>
+                            <div class="space-y-2">
+                                <div id="compGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                                <div id="compInsight" class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold leading-relaxed text-right"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gradient-to-l from-orange-50 to-amber-50 border-2 border-orange-200 text-xs sm:text-sm text-beschool-navy font-bold leading-relaxed">
+                        <strong class="block text-beschool-orange font-black mb-1"><i class="fa-solid fa-star ml-1"></i> الفكرة الرئيسة</strong>
+                        صفحة الويب الحديثة هي <strong>تركيبة، وليست تقنية واحدة</strong>: HTML يبني بنيتها، وCSS ينسق مظهرها، وJavaScript يجعلها تفاعلية — بينما تجعل HTML الدلالية والتصميم المتجاوب وأطر العمل بناءها <strong>ذا معنى وقابلاً للتكيف وفعّالاً</strong>.
+                    </div>
+                </div>
+
+                <!-- إجابة السؤال الرئيسي -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-blue-200 shadow-xs space-y-3">
+                    <span class="text-xs font-black bg-blue-600 text-white px-3 py-1 rounded-lg"><i class="fa-solid fa-circle-question ml-1"></i> إجابة السؤال الرئيسي</span>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        كيف تتكامل تقنيات الواجهة الأمامية؟ تستخدم كثير من صفحات الويب <strong>HTML لبناء الهيكل</strong>، ويمكن أن تضيف <strong>CSS للمظهر</strong> و<strong>JavaScript للتفاعل</strong> بحسب الحاجة. ويستخدم <strong>HTML الدلالي</strong> عناصر توضح وظيفة أجزاء الصفحة، ما يساعد التقنيات المساعدة ومحركات البحث على فهم بنيتها. ويجعل <strong>التصميم المتجاوب</strong> الصفحة تتكيف مع أحجام الشاشات المختلفة. كما تساعد <strong>المكتبات والأطر</strong> على بناء الواجهة من مكونات قابلة لإعادة الاستخدام وتقليل بعض العمل المتكرر؛ فـ<strong>React مكتبة</strong> لبناء واجهات المستخدم، و<strong>Next.js إطار مبني عليها</strong> لبناء تطبيقات ويب.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 2. تبويب المراجعة (REVISION TAB) -->
+            <!-- ========================================================================= -->
+            <div id="pane-revision" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-5">
+                    <div class="border-b border-beschool-border pb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-beschool-navy text-white px-2.5 py-0.5 rounded-md">أداة الاستذكار السريع</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">بطاقات مفاهيم الدرس 3-3 (انقر لقلب البطاقة)</h3>
+                        </div>
+                        <span class="text-xs font-bold text-beschool-muted">9 بطاقات امتحانية معتمدة</span>
+                    </div>
+                    <div id="flashcardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- خلاصة ليلة الامتحان -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-beschool-border shadow-xs space-y-6">
+                    <div class="border-b border-beschool-border pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-black bg-orange-100 text-beschool-orange px-2.5 py-0.5 rounded-md">خلاصة ليلة الامتحان</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">تذكر دائماً (أهم مفاتيح الدرس 3-3)</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="readSummaryAloudL33()" id="ttsBtn33" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-orange-50 hover:text-beschool-orange text-beschool-navy text-xs font-bold transition flex items-center gap-1.5">
+                                <i id="ttsIcon33" class="fa-solid fa-volume-high"></i>
+                                <span id="ttsLabel33">استمع صوتياً للملخص (مصري سريع)</span>
+                            </button>
+                            <button onclick="copySummaryTextL33()" class="px-3.5 py-2 rounded-xl bg-beschool-navy hover:bg-beschool-navyLight text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copyBtnLabel33">نسخ الملخص</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-cubes"></i><span>1. الثلاثي (احفظه بالتشبيه):</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                <strong>HTML = البنية</strong> ← العناوين والفقرات والصور والروابط (هيكل المبنى).<br>
+                                <strong>CSS = المظهر</strong> ← الألوان والتخطيط والحجم والخطوط (الديكور).<br>
+                                <strong>JavaScript = السلوك</strong> ← الأزرار وتحديث جزء من الشاشة (الكهرباء والسباكة).
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-tags"></i><span>2. HTML الدلالية:</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                <strong dir="ltr">&lt;header&gt;</strong> أعلى • <strong dir="ltr">&lt;nav&gt;</strong> تنقل • <strong dir="ltr">&lt;main&gt;</strong> المحتوى الرئيسي • <strong dir="ltr">&lt;footer&gt;</strong> أسفل.<br>
+                                فوائدها: <strong>إمكانية الوصول</strong> (قارئ الشاشة) + <strong>فهم محركات البحث</strong> للمحتوى.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-triangle-exclamation"></i><span>3. فخاخ الامتحان:</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                • CSS <strong>لا</strong> تضيف سلوكاً؛ السلوك = JavaScript.<br>
+                                • HTML الدلالية <strong>لا</strong> تجعل الصفحة أسرع بالضرورة، و<strong>لا</strong> تضمن ترتيباً أعلى في البحث.<br>
+                                • التصميم المتجاوب <strong>ليس</strong> لرفع الترتيب ولا لتسريع الموقع؛ سببه تنوع الأجهزة.<br>
+                                • <strong>React مكتبة</strong>، و<strong>Next.js إطار مبني على React</strong>.<br>
+                                • مش لازم الصفحة تستخدم الثلاث تقنيات كلها.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-beschool-border space-y-2">
+                            <div class="flex items-center gap-2 text-beschool-orange font-black"><i class="fa-solid fa-mobile-screen-button"></i><span>4. المتجاوب وأطر العمل:</span></div>
+                            <p class="text-beschool-slate leading-relaxed">
+                                <strong>التصميم المتجاوب</strong> ← التخطيط يُضبط تلقائياً حسب حجم الشاشة (+ نهج الأولوية للجوال).<br>
+                                <strong>إطار العمل</strong> ← وظائف ومكونات جاهزة = تطوير أكفأ بدون كتابة كل الكود من الصفر.<br>
+                                <strong>Vue</strong> ← بنية بسيطة وبناء تدريجي.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- 3. تبويب حل تمارين الكتاب (BOOK SOLUTIONS TAB) -->
+            <!-- ========================================================================= -->
+            <div id="pane-book-solutions" class="space-y-6 hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-2xl p-6 sm:p-7 shadow-xs space-y-2 text-right">
+                    <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-lg text-xs font-black">
+                        <i class="fa-solid fa-award"></i>
+                        <span>حلول نموذجية وشاملة لكافة تدريبات الدرس 3-3</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black">حل جميع تدريبات وأسئلة كتاب الوزارة وكتاب التقييمات</h2>
+                    <p class="text-xs sm:text-sm text-orange-50 font-medium leading-relaxed">
+                        توقف وفكر، المثال المحلول، سؤال نمط الامتحان (6 درجات)، تدرّب 1 و 2، فكّر كمهندس، طبّق ما تعلمته، التمارين، فكّر وتحدَّ نفسك، ثم حل كتاب الأداءات والتقييمات (الفترات والنماذج A و B و C).
+                    </p>
+                </div>
+
+                <!-- توقف وفكر -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-blue-100 text-blue-800 px-3 py-1 rounded-lg">حل أسئلة «توقف وفكر» في الدرس 3-3</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <p class="font-bold text-beschool-navy">السؤال 1: في صفحة تستخدمها كثيراً، ما هي الأجزاء التي تمثل البنية (HTML)، وما هي التي تمثل الشكل (CSS)، وما الذي يتفاعل معك (JavaScript)؟</p>
+                            <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">الإجابة (مثال: صفحة يوتيوب): <strong>HTML</strong> ← عنوان الفيديو والوصف وقائمة الفيديوهات المقترحة والروابط. <strong>CSS</strong> ← الوضع الداكن، وترتيب الفيديوهات في شبكة، وألوان الأزرار وحجم الخطوط. <strong>JavaScript</strong> ← زر الإعجاب اللي العداد بتاعه بيزيد فوراً، ومربع البحث اللي بيقترح نتائج أثناء الكتابة، وتشغيل الفيديو وإيقافه.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <p class="font-bold text-beschool-navy">السؤال 2 (بجوار المثال المحلول): لماذا يفهم قارئ الشاشة الصفحة بشكل أفضل عندما تستخدم &lt;header&gt; و&lt;nav&gt; و&lt;main&gt; بدلاً من صناديق عادية؟</p>
+                            <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">الإجابة: لأن هذه العناصر الدلالية <strong>توضح وظيفة كل جزء</strong> من الصفحة؛ فقارئ الشاشة يعرف أن هذا رأس الصفحة وهذه قائمة التنقل وهذا المحتوى الرئيسي، فيستطيع المستخدم ذو الإعاقة البصرية <strong>القفز مباشرة</strong> للجزء الذي يريده. أما الصندوق العادي &lt;div&gt; فلا يخبر قارئ الشاشة بأي معنى، فيضطر لقراءة الصفحة كلها كنص متصل.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <p class="font-bold text-beschool-navy">السؤال 3 (بجوار تدرّب 2): أي من الفوائد تتعلق بمظهر الصفحة، وأيها تتعلق بمدى سهولة إيجادها وقراءتها من قبل الآخرين؟</p>
+                            <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold">الإجابة: فوائد HTML الدلالية <strong>لا تتعلق بالمظهر</strong> أصلاً (المظهر وظيفة CSS)؛ بل تتعلق بسهولة <strong>إيجاد</strong> الصفحة (محركات البحث تفهم بنية المحتوى) وسهولة <strong>قراءتها</strong> (قارئ الشاشة وإيصال المعلومات لذوي الإعاقة البصرية). أما «سرعة العرض» فليست فائدة مضمونة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المثال المحلول -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-purple-100 text-purple-800 px-3 py-1 rounded-lg">حل «المثال المحلول»</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <strong class="text-beschool-navy block font-black">1. ضع علامة (○) أو (✗):</strong>
+                            <p>أ) HTML تقنية تحدد بنية (هيكل) صفحة الويب: <strong class="text-emerald-700">(○) صحيحة</strong>.</p>
+                            <p>ب) CSS تقنية تضيف سلوكاً إلى صفحة الويب: <strong class="text-rose-700">(✗) خاطئة</strong> (CSS تحدد مظهر صفحة الويب، أما إضافة السلوك فهي JavaScript).</p>
+                            <p>جـ) التصميم المتجاوب مفهوم يُضبط فيه التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة: <strong class="text-emerald-700">(○) صحيحة</strong> (تعريف صحيح للتصميم المتجاوب).</p>
+                            <p>د) استخدام إطار عمل يُلغي الحاجة إلى كتابة كل الكود من الصفر ويتيح التطوير بكفاءة: <strong class="text-emerald-700">(○) صحيحة</strong> (وصف صحيح لفائدة أطر العمل).</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">2. المطابقة:</strong>
+                            <p>• 1. يحدد بنية صفحة الويب: <strong>(أ) HTML</strong>.</p>
+                            <p>• 2. يحدد مظهر صفحة الويب: <strong>(ب) CSS</strong>.</p>
+                            <p>• 3. يضيف السلوك والتفاعلية إلى صفحة الويب: <strong>(جـ) JavaScript</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال نمط الامتحان -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-beschool-orange shadow-xs space-y-4">
+                    <div class="flex items-center justify-between border-b border-beschool-border pb-2">
+                        <span class="text-xs font-black bg-beschool-orange text-white px-3 py-1 rounded-lg">سؤال نمط الامتحان المقالي [6 درجات]</span>
+                        <span class="text-xs font-bold text-beschool-navy">سلم توزيع الدرجات المقترح</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 font-bold text-beschool-navy text-xs sm:text-sm">
+                        نص السؤال: «اشرح كيف تساهم كل من HTML وCSS وJavaScript في صفحة مكتبة تعرض قائمة كتب، وتكون منسقة، وتُصفّي النتائج أثناء كتابة المستخدم. [6 درجات] (راجع: البنية، المظهر، السلوك).»
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>1. HTML — البنية [درجتان]:</strong> تبني هيكل الصفحة ومحتواها: عنوان الصفحة، وقائمة الكتب (عنوان كل كتاب ومؤلفه وصورة غلافه)، ومربع البحث نفسه كحقل إدخال، والروابط. أي أنها تحمل المحتوى.</div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>2. CSS — المظهر [درجتان]:</strong> تنسق شكل الصفحة: ألوان المكتبة والخطوط وأحجامها، وترتيب الكتب في شبكة أو صفوف (التخطيط)، وشكل مربع البحث والمسافات، فتصبح الصفحة «منسقة» وسهلة القراءة.</div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>3. JavaScript — السلوك [درجتان]:</strong> تضيف التفاعل: تستمع لما يكتبه المستخدم في مربع البحث، وتقارن النص بعناوين الكتب، ثم <strong>تحدّث جزء القائمة فقط</strong> فتُظهر الكتب المطابقة وتخفي الباقي أثناء الكتابة دون إعادة تحميل الصفحة.</div>
+                    </div>
+                </div>
+
+                <!-- تدرب 1 و 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg">حل أسئلة «تدرّب 1 و 2»</span>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">تدرّب 1:</strong>
+                            <p>1. الاختصار المكوّن من أربعة أحرف للتقنية التي تحدد بنية (هيكل) صفحة الويب: <strong>HTML</strong>.</p>
+                            <p>2. الاختصار المكوّن من ثلاثة أحرف للتقنية التي تحدد مظهر صفحة الويب (الألوان، التخطيط، الحجم، إلخ): <strong>CSS</strong>.</p>
+                            <p>3. مصطلح التقنية التي تضيف السلوك والتفاعلية إلى صفحة الويب: <strong>JavaScript</strong>.</p>
+                            <p>4. مصطلح مفهوم التصميم الذي يُضبط فيه التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة: <strong>التصميم المتجاوب (Responsive Design)</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <strong class="text-beschool-navy block font-black">تدرّب 2:</strong>
+                            <p>(1) الخيار الذي <strong>لا</strong> يمثل فائدة مناسبة لاستخدام HTML الدلالية: <strong>(جـ) تصبح سرعة عرض صفحة الويب أسرع بالضرورة</strong>. (أ و ب و د فوائد صحيحة: قارئ الشاشة، محركات البحث، ذوو الإعاقة البصرية).</p>
+                            <p>(2) الخيار الذي يصف إطار العمل بأنسب شكل: <strong>(ب) بنية تجعل تطوير تطبيقات الويب أكثر كفاءة</strong>. (أ = HTML، جـ = التشفير وليس من الدرس، د = التصميم المتجاوب).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فكر كمهندس وطبق ما تعلمته -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-lg">حل ورشة «فكّر كمهندس: ابحث ثم قرر» وسؤال «طبّق ما تعلمته»</span>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 text-slate-700">
+                        <p class="font-bold text-beschool-navy">فكّر كمهندس (نادٍ طلابي يريد صفحة ويب بسيطة تعرض فعالياته، ومنسقة بألوان النادي، وتحتوي على زر يعرض عدد الأشخاص المسجلين) — نموذج إجابة:</p>
+                        <p><strong>1. لاحظ أولاً:</strong> في صفحة متجر إلكتروني مثلاً: (1) لما أكتب في مربع البحث بتظهر اقتراحات فوراً، (2) لما أضغط «أضف للسلة» رقم السلة بيزيد بدون ما الصفحة تتحمّل من جديد — الاتنين JavaScript. وفي صفحة النادي: <strong>قائمة الفعاليات ← HTML</strong> لأنها محتوى وبنية (عناوين وتواريخ وفقرات). <strong>ألوان النادي وتخطيطه ← CSS</strong> لأنها مظهر. <strong>عدّاد التسجيل الحي ← JavaScript</strong> لأنه سلوك بيتحدّث عند الضغط أو عند تغيّر البيانات.</p>
+                        <p><strong>2. اجعلها تصل إلى الجميع:</strong> <strong>تغيير متجاوب:</strong> عرض الفعاليات في عمود واحد على الهاتف بدلاً من ثلاثة أعمدة، مع تكبير زر التسجيل (نهج الأولوية للجوال). <strong>اختيار دلالي:</strong> وضع قائمة الفعاليات داخل <code dir="ltr">&lt;main&gt;</code> وروابط الأقسام داخل <code dir="ltr">&lt;nav&gt;</code> حتى يفهم قارئ الشاشة بنية الصفحة.</p>
+                        <p><strong>3. قرّر:</strong> أوصي بأن <strong>يفصل النادي HTML وCSS وJavaScript</strong>. السبب الأول: كل تقنية لها دور واضح، فلو حبينا نغيّر ألوان النادي نعدّل CSS فقط دون لمس المحتوى. السبب الثاني: أسهل في الصيانة والتعاون؛ عضو يحدّث الفعاليات (HTML) وآخر يطوّر العدّاد (JavaScript) بدون تعارض. <strong>ما يحتاجه عدّاد التسجيل:</strong> زر وعنصر لعرض الرقم (HTML)، وتنسيق للزر والرقم (CSS)، وكود يزيد الرقم ويحدّث هذا الجزء فقط من الصفحة (JavaScript). <strong>الاختيار الصحيح:</strong> ☑ <strong>استخدم HTML وCSS وJavaScript كلاً حسب دوره الصحيح</strong> — بدلاً من «اكتب كل شيء في ملف واحد».</p>
+
+                        <p class="font-bold text-beschool-navy pt-2">طبّق ما تعلمته (موقع إخباري يريد أن يعمل جيداً على الهاتف وأن يفهم محرك البحث بنية صفحاته):</p>
+                        <p><strong>اختيار في التصميم المتجاوب:</strong> عرض الأخبار في عمود واحد على الهاتف وتكبير الخط وتحويل القائمة إلى زر قائمة منسدلة — <strong>الفائدة المتوقعة:</strong> تتكيف الصفحة مع الشاشة الصغيرة فتصبح القراءة والتنقل أسهل دون تكبير أو تمرير أفقي. <strong>اختيار في HTML الدلالي:</strong> وضع كل خبر داخل <code dir="ltr">&lt;article&gt;</code> بعنوان واضح، والمحتوى الأساسي داخل <code dir="ltr">&lt;main&gt;</code>، والقائمة داخل <code dir="ltr">&lt;nav&gt;</code> — <strong>الفائدة المتوقعة:</strong> يفهم محرك البحث بنية المحتوى بصورة أفضل (مع العلم أن ذلك لا يضمن ترتيباً أعلى)، ويستفيد قارئ الشاشة أيضاً.</p>
+                    </div>
+                </div>
+
+                <!-- التمارين -->
+                <div class="bg-white rounded-2xl p-6 border border-beschool-border shadow-xs space-y-4">
+                    <span class="text-xs font-black bg-beschool-navy text-white px-3 py-1 rounded-lg">حل التمارين الختامية وفكّر وتحدَّ نفسك</span>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 text-slate-700">
+                        <p><strong>تمرين 1 (اختبر فهمك):</strong> راجع إجاباتك على قسم «ملحوظة مهمة» (أدوار HTML وCSS وJavaScript، HTML الدلالية، التصميم المتجاوب، أطر العمل) من خلال تبويب الشرح وبطاقات المراجعة.</p>
+                        <p><strong>تمرين 2 — إكمال الفراغات:</strong> تستخدم كثير من صفحات الويب (1: <strong>HTML</strong>) لتحديد البنية، ويمكن أن تستخدم (2: <strong>CSS</strong>) لتنسيق المظهر، و(3: <strong>JavaScript</strong>) لإضافة السلوك والتفاعل. ويسمى تصميم التخطيط ليتكيف مع أحجام الشاشات المختلفة (4: <strong>التصميم المتجاوب</strong>).</p>
+                        <p><strong>تمرين 3 (1) — حدد التقنية لكل مهمة:</strong> 1. وصف بنية العناوين والفقرات: <strong>(أ) HTML</strong>. 2. تغيير لون النص وحجمه: <strong>(ب) CSS</strong>. 3. تحديث جزء من الشاشة عند الضغط على زر: <strong>(جـ) JavaScript</strong>. 4. وضع الصور والروابط: <strong>(أ) HTML</strong>. 5. تحديد لون خلفية الصفحة بأكملها: <strong>(ب) CSS</strong>. 6. التحقق من صحة المحتويات المُدخلة في نموذج: <strong>(جـ) JavaScript</strong>.</p>
+                        <p><strong>تمرين 3 (2) — سبب الحاجة إلى التصميم المتجاوب:</strong> <strong>(ب) لأن المواقع الإلكترونية يتم الوصول إليها من أجهزة متنوعة مثل أجهزة الكمبيوتر والهواتف الذكية والأجهزة اللوحية</strong>. (أ: السرعة ليست الهدف، جـ: لا يرفع الترتيب بالضرورة، د: إضافة السلوك = JavaScript).</p>
+                        <p class="pt-2 border-t border-slate-200"><strong>فكّر وتحدَّ نفسك — تأمّل:</strong> غالباً بنلاحظ <strong>الشكل (CSS)</strong> أولاً لأنه أول حاجة العين بتشوفها: ألوان متضاربة أو كلام متداخل أو صفحة مش مظبوطة على الموبايل. لكن <strong>السلوك (JavaScript)</strong> بيضايقنا أكتر لما يبوظ: زر مش بيستجيب أو نموذج مش بيتبعت. (تُقبل أي إجابة مع تبرير منطقي).</p>
+                        <p><strong>تحدَّ:</strong> مثال: <strong>موقع بنك المعرفة المصري / يوتيوب</strong> — <strong>HTML:</strong> عناوين المصادر والروابط وصور الأغلفة. <strong>CSS:</strong> ألوان الموقع وترتيب المصادر في شبكة وحجم الخطوط. <strong>JavaScript:</strong> مربع البحث اللي بيعرض نتائج أثناء الكتابة أو زر «تحميل المزيد» اللي بيضيف نتائج بدون إعادة تحميل الصفحة.</p>
+                    </div>
+                </div>
+
+                <!-- حل كتاب التقييمات -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-emerald-300 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between border-b border-beschool-border pb-2">
+                        <span class="text-xs font-black bg-emerald-600 text-white px-3 py-1 rounded-lg"><i class="fa-solid fa-clipboard-list ml-1"></i> حل كتاب الأداءات والتقييمات — الدرس الثالث</span>
+                        <span class="text-xs font-bold text-beschool-navy hidden sm:inline">اضغط على كل جزء لعرض الحل</span>
+                    </div>
+                    <div id="taqAccordion" class="space-y-3 text-xs sm:text-sm">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================================================= -->
+            <!-- 4. تبويب الاختبار (QUIZ TAB) -->
+            <!-- ========================================================================= -->
+            <div id="pane-questions" class="space-y-6 hidden">
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-beschool-border shadow-xs space-y-6">
+                    <div class="border-b border-beschool-border pb-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-black bg-orange-100 text-beschool-orange px-2.5 py-0.5 rounded-md">اختبار تفاعلي مصحح ذاتياً • اختياري</span>
+                            <h3 class="text-lg sm:text-xl font-black text-beschool-navy mt-1">بنك أسئلة الدرس 3-3 (50 سؤالاً تحليلياً ودقيقاً)</h3>
+                        </div>
+                        <div class="text-left font-mono">
+                            <span class="text-xs text-beschool-muted block font-bold">السؤال</span>
+                            <span class="text-base font-black text-beschool-orange">
+                                <span id="activeQIndex">1</span> / <span id="totalQCount">50</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-beschool-border">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-black text-beschool-slate">
+                                <i class="fa-solid fa-list-check ml-1 text-beschool-orange"></i> الانتقال السريع للأسئلة:
+                            </span>
+                            <span class="text-[10px] text-beschool-muted font-bold" id="quizAnsweredBadge">تمت الإجابة: 0 / 50</span>
+                        </div>
+                        <div id="quickNavGrid" class="grid grid-cols-10 gap-1.5 text-center">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div id="quizContainer" class="space-y-4">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-beschool-border flex items-center justify-between gap-2">
+                        <button id="btnPrevQ" onclick="prevQuestion()" class="px-4 py-2 rounded-xl text-xs font-bold text-beschool-slate hover:bg-slate-100 transition hidden">
+                            <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                        </button>
+                        <div class="flex-1"></div>
+                        <button id="btnNextQ" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow-xs">
+                            <span>السؤال التالي</span>
+                            <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+
+                    <div id="quizScoreboard" class="hidden text-center py-6 space-y-5 bg-slate-50 rounded-2xl border border-beschool-border p-6">
+                        <div id="scoreIconContainer" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-sm">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h4 class="text-xl sm:text-2xl font-black text-beschool-navy">اكتمل التقييم بنجاح!</h4>
+                        <p class="text-sm font-black text-beschool-orange">
+                            الطالب: <span id="quizStudentNameDisplay">طالب متميز</span>
+                        </p>
+                        <p id="quizScoreText" class="text-sm font-bold text-beschool-slate">
+                            درجتك المستحقة: 50 من 50
+                        </p>
+                        <div id="motivationCard" class="max-w-xl mx-auto p-4 sm:p-5 rounded-2xl border text-right space-y-2 shadow-xs transition"></div>
+                        <div class="max-w-xl mx-auto bg-white p-3 rounded-xl border border-beschool-border text-xs text-beschool-slate space-y-1">
+                            <p id="quizStatsDetails">صحيحة: 50 | غير صحيحة: 0</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button onclick="resetQuizEngine()" class="px-5 py-2.5 rounded-xl bg-beschool-orange hover:bg-beschool-orangeDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>إعادة الاختبار بالكامل</span>
+                            </button>
+                            <button onclick="switchNavTab('study')" class="px-5 py-2.5 rounded-xl bg-white border border-beschool-border text-beschool-navy text-xs sm:text-sm font-bold hover:bg-slate-100 transition flex items-center gap-2">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>مراجعة الشرح</span>
+                            </button>
+                        </div>
+                        <div class="pt-6 border-t border-beschool-border text-right space-y-4">
+                            <h5 class="text-sm sm:text-base font-black text-beschool-navy flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-beschool-orange"></i>
+                                <span>مراجعة تفصيلية لجميع الأسئلة الـ 50:</span>
+                            </h5>
+                            <div id="quizReviewList" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="bg-white border-t border-beschool-border py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-right">
+                <div class="flex flex-col items-center md:items-start leading-tight select-none">
+                    <div dir="ltr" class="flex items-baseline font-black text-2xl sm:text-3xl tracking-tight leading-none">
+                        <span class="text-beschool-orange font-black">be</span><span class="text-beschool-orange font-black">;</span><span class="text-beschool-navy font-black">school</span>
+                    </div>
+                    <span class="text-xs sm:text-sm font-black text-beschool-navy mt-1">مدرسة البرمجة</span>
+                    <span class="text-[11px] text-beschool-muted mt-1">الدرس 3-3: أساسيات تقنية الواجهة الأمامية • الصف الثاني الثانوي</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentStudentName = "";
+
+        function goToNameEntryScreen() {
+            document.getElementById('screen-landing').classList.add('hidden');
+            const nameScreen = document.getElementById('screen-name-entry');
+            nameScreen.classList.remove('hidden');
+            const input = document.getElementById('studentNameInput');
+            if (input) input.focus();
+        }
+
+        function goToLandingScreen() {
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-landing').classList.remove('hidden');
+        }
+
+        function startPlatformWithStudentName() {
+            const input = document.getElementById('studentNameInput');
+            const errAlert = document.getElementById('nameErrorAlert');
+            const val = input ? input.value.trim() : "";
+
+            if (!val) {
+                if (errAlert) errAlert.classList.remove('hidden');
+                if (input) input.focus();
+                return;
+            }
+
+            if (errAlert) errAlert.classList.add('hidden');
+            currentStudentName = val;
+
+            const headerNameElem = document.getElementById('headerStudentName');
+            if (headerNameElem) headerNameElem.innerText = currentStudentName;
+
+            const scoreNameElem = document.getElementById('quizStudentNameDisplay');
+            if (scoreNameElem) scoreNameElem.innerText = currentStudentName;
+
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-main-platform').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitToLanding() {
+            document.getElementById('screen-main-platform').classList.add('hidden');
+            document.getElementById('screen-name-entry').classList.add('hidden');
+            document.getElementById('screen-landing').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchNavTab(targetTab) {
+            const tabs = ['study', 'revision', 'book-solutions', 'questions'];
+            tabs.forEach(t => {
+                const pane = document.getElementById('pane-' + t);
+                const navBtn = document.getElementById('tabNav-' + t);
+                if (pane) pane.classList.add('hidden');
+                if (navBtn) navBtn.classList.remove('active');
+            });
+
+            const activePane = document.getElementById('pane-' + targetTab);
+            const activeNavBtn = document.getElementById('tabNav-' + targetTab);
+            if (activePane) activePane.classList.remove('hidden');
+            if (activeNavBtn) activeNavBtn.classList.add('active');
+
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        // ===================== المختبرات التفاعلية للدرس 3-3 =====================
+        // ----- مختبر الطبقات -----
+        const layers = { html: true, css: false, js: false };
+        const libBooks = [
+            { t: "مقدمة في البرمجة", a: "قسم الحاسب" },
+            { t: "أساسيات الذكاء الاصطناعي", a: "د. سارة علي" },
+            { t: "تصميم صفحات الويب", a: "م. أحمد حسن" },
+            { t: "الأمن السيبراني للمبتدئين", a: "م. منى سمير" }
+        ];
+        let libQuery = "";
+        function toggleLayer(key) {
+            if (key === 'html' && layers.html) { layers.html = false; layers.css = false; layers.js = false; }
+            else if (key !== 'html' && !layers.html) { layers.html = true; layers[key] = true; }
+            else layers[key] = !layers[key];
+            renderLayers();
+        }
+        function libFilter(v) {
+            libQuery = v;
+            const list = document.getElementById('libList');
+            if (!list) return;
+            list.innerHTML = libListHtml();
+        }
+        function libListHtml() {
+            const q = libQuery.trim();
+            const items = libBooks.filter(b => !layers.js || !q || b.t.includes(q) || b.a.includes(q));
+            if (!items.length) return layers.css ? '<p class="text-[11px] text-rose-600 font-bold p-2">لا توجد كتب مطابقة…</p>' : '<p>لا توجد كتب مطابقة…</p>';
+            if (layers.css) {
+                return items.map(b => `<div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center gap-2"><span class="w-8 h-10 rounded bg-gradient-to-b from-beschool-orange to-amber-400 shrink-0"></span><div><strong class="block text-beschool-navy text-xs font-black">${b.t}</strong><span class="text-[10px] text-slate-500">${b.a}</span></div></div>`).join('');
+            }
+            return '<ul style="list-style:disc;padding-right:20px">' + items.map(b => `<li><a style="color:#0000EE;text-decoration:underline">${b.t}</a> — ${b.a}</li>`).join('') + '</ul>';
+        }
+        function renderLayers() {
+            ['html', 'css', 'js'].forEach(k => {
+                const b = document.getElementById('layerBtn-' + k);
+                const on = layers[k];
+                const names = { html: 'HTML (البنية)', css: 'CSS (المظهر)', js: 'JavaScript (السلوك)' };
+                const col = { html: 'orange', css: 'blue', js: 'emerald' }[k];
+                b.innerHTML = `<i class="fa-solid ${on ? 'fa-toggle-on' : 'fa-toggle-off'} ml-1"></i> ${names[k]}`;
+                b.className = on
+                    ? `px-3 py-2 rounded-xl border-2 font-black transition border-${col}-400 bg-${col}-50 text-${col}-800`
+                    : "px-3 py-2 rounded-xl border-2 font-black transition border-slate-200 bg-white text-slate-500 hover:bg-slate-100";
+            });
+            const p = document.getElementById('layerPreview');
+            const ex = document.getElementById('layerExplain');
+            if (!layers.html) {
+                p.innerHTML = '<div class="h-[200px] flex items-center justify-center text-slate-300 text-xs font-bold">صفحة فاضية تماماً… مفيش هيكل ولا محتوى!</div>';
+                ex.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-600 ml-1"></i> <strong>من غير HTML مفيش صفحة أصلاً.</strong> HTML هي اللي بتحمل المحتوى (العناوين والفقرات والصور والروابط)، وCSS وJavaScript بيشتغلوا <strong>على</strong> العناصر دي. زي ما مينفعش تدهن وتمد كهربا لمبنى مالوش هيكل.';
+                return;
+            }
+            const search = layers.css
+                ? `<input oninput="libFilter(this.value)" value="${libQuery}" placeholder="ابحث عن كتاب…" class="w-full py-2 px-3 rounded-xl border-2 border-orange-200 focus:border-beschool-orange focus:outline-none text-xs font-bold">`
+                : `<input oninput="libFilter(this.value)" value="${libQuery}" placeholder="ابحث عن كتاب…" style="border:1px solid #767676;padding:2px 4px;font-family:Times New Roman,serif">`;
+            if (layers.css) {
+                p.innerHTML = `<div class="space-y-3"><div class="rounded-xl bg-beschool-navy text-white p-3 flex items-center justify-between"><strong class="font-black text-sm"><i class="fa-solid fa-book-open text-beschool-orange ml-1"></i> مكتبة المدرسة</strong><span class="text-[10px] text-slate-300">كتب الحاسب والذكاء الاصطناعي</span></div>${search}<div id="libList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">${libListHtml()}</div></div>`;
+            } else {
+                p.innerHTML = `<div style="font-family:Times New Roman,serif;color:#000;font-size:14px;line-height:1.5"><h1 style="font-size:22px;font-weight:bold">مكتبة المدرسة</h1><p>كتب الحاسب والذكاء الاصطناعي</p><p>${search}</p><div id="libList">${libListHtml()}</div></div>`;
+            }
+            let msg = '';
+            if (!layers.css && !layers.js) msg = '<i class="fa-solid fa-building text-beschool-orange ml-1"></i> <strong>HTML وحدها:</strong> الصفحة شغالة وفيها كل المحتوى (عنوان، فقرة، حقل بحث، قائمة كتب، روابط) لكن بشكل المتصفح الافتراضي. ده يثبت إن <strong>مش لازم الصفحة تستخدم التلاتة كلهم</strong>. جرّب تكتب في البحث: مفيش أي حاجة بتحصل!';
+            else if (layers.css && !layers.js) msg = '<i class="fa-solid fa-paint-roller text-blue-600 ml-1"></i> <strong>HTML + CSS:</strong> نفس المحتوى بالظبط، لكن اتغيرت <strong>الألوان والتخطيط والخطوط والأحجام</strong>. CSS ما أضافتش ولا كتاب ولا خلّت البحث يشتغل — هي بتغيّر <strong>المظهر</strong> بس. اكتب في البحث: لسه مفيش استجابة.';
+            else if (!layers.css && layers.js) msg = '<i class="fa-solid fa-bolt text-emerald-600 ml-1"></i> <strong>HTML + JavaScript:</strong> اكتب كلمة زي «الذكاء» في مربع البحث: القائمة بتتصفّى أثناء الكتابة! JavaScript أضافت <strong>سلوكاً</strong> وحدّثت <strong>جزء القائمة فقط</strong> من الشاشة، لكن الشكل لسه افتراضي لأن مفيش CSS.';
+            else msg = '<i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i> <strong>التلاتة مع بعض:</strong> HTML حملت المحتوى، وCSS نسّقته، وJavaScript خلّته يتفاعل ويتحدّث. ده بالظبط سؤال نمط الامتحان: «صفحة مكتبة تعرض قائمة كتب، وتكون منسقة، وتُصفّي النتائج أثناء كتابة المستخدم».';
+            ex.innerHTML = msg;
+        }
+
+        // ----- مختبر التصنيف -----
+        function checkTechItem(btn, kind, msg) {
+            const map = {
+                html: ['border-orange-400 bg-orange-50 text-orange-900', 'bg-orange-50 border-orange-200 text-orange-900', '<i class="fa-solid fa-building ml-1"></i> HTML (البنية) — '],
+                css: ['border-blue-400 bg-blue-50 text-blue-900', 'bg-blue-50 border-blue-200 text-blue-900', '<i class="fa-solid fa-paint-roller ml-1"></i> CSS (المظهر) — '],
+                js: ['border-emerald-400 bg-emerald-50 text-emerald-900', 'bg-emerald-50 border-emerald-200 text-emerald-900', '<i class="fa-solid fa-bolt ml-1"></i> JavaScript (السلوك) — ']
+            }[kind];
+            btn.className = "p-3 rounded-xl border-2 font-black text-right transition " + map[0];
+            const fb = document.getElementById('techFeedback');
+            fb.className = "p-3 rounded-xl border text-xs font-bold " + map[1];
+            fb.innerHTML = map[2] + msg;
+        }
+
+        // ----- محاكي قارئ الشاشة -----
+        let semMode = 'div';
+        const semParts = [
+            { key: 'header', label: 'شعار المكتبة واسمها', cls: 'bg-beschool-navy text-white', sr: 'رأس الصفحة (banner): شعار واسم مكتبة المدرسة.' },
+            { key: 'nav', label: 'الرئيسية • الكتب • الاستعارة • تواصل معنا', cls: 'bg-orange-100 text-orange-900', sr: 'قائمة تنقل (navigation)، 4 روابط: الرئيسية، الكتب، الاستعارة، تواصل معنا.' },
+            { key: 'main', label: 'قائمة الكتب الجديدة هذا الشهر…', cls: 'bg-white border border-slate-200 text-slate-700 py-6', sr: 'المحتوى الرئيسي (main): قائمة الكتب الجديدة هذا الشهر. يمكنك القفز إلى هنا مباشرة.' },
+            { key: 'footer', label: 'حقوق النشر • العنوان • مواعيد العمل', cls: 'bg-slate-200 text-slate-700', sr: 'تذييل الصفحة (contentinfo): حقوق النشر والعنوان ومواعيد العمل.' }
+        ];
+        function setSemMode(m) {
+            semMode = m;
+            ['div', 'sem'].forEach(k => {
+                document.getElementById('semBtn-' + k).className = k === m
+                    ? (k === 'sem' ? "px-3 py-2 rounded-xl border-2 font-black transition border-emerald-400 bg-emerald-50 text-emerald-800" : "px-3 py-2 rounded-xl border-2 font-black transition border-rose-400 bg-rose-50 text-rose-800")
+                    : "px-3 py-2 rounded-xl border-2 font-black transition border-slate-200 bg-white text-slate-500 hover:bg-slate-100";
+            });
+            document.getElementById('semPage').innerHTML = semParts.map((p, i) => `<button onclick="semSpeak(${i})" class="w-full p-2 rounded-lg font-bold text-right hover:ring-2 hover:ring-beschool-orange transition ${p.cls}"><span dir="ltr" class="inline-block text-[9px] font-mono px-1.5 rounded bg-black/20 ml-1">&lt;${m === 'sem' ? p.key : 'div'}&gt;</span>${p.label}</button>`).join('');
+            const tag = k => m === 'sem' ? `<span class="text-emerald-300">${k}</span>` : `<span class="text-rose-300">div</span>`;
+            document.getElementById('semCode').innerHTML = semParts.map(p => `&lt;${tag(p.key)}&gt; ... &lt;/${tag(p.key)}&gt;`).join('<br>');
+            document.getElementById('semSpeak').innerHTML = m === 'sem'
+                ? '<i class="fa-solid fa-volume-high text-emerald-600 ml-1"></i> اضغط على أي جزء من الصفحة… قارئ الشاشة هيعرف <strong>وظيفته</strong>.'
+                : '<i class="fa-solid fa-volume-high text-rose-600 ml-1"></i> اضغط على أي جزء من الصفحة… وشوف قارئ الشاشة هيقول إيه.';
+        }
+        function semSpeak(i) {
+            const p = semParts[i];
+            const el = document.getElementById('semSpeak');
+            if (semMode === 'sem') {
+                el.innerHTML = `<i class="fa-solid fa-volume-high text-emerald-600 ml-1"></i> <span class="text-emerald-800">قارئ الشاشة: «${p.sr}»</span><br><span class="text-[11px] text-slate-500">العنصر <code dir="ltr">&lt;${p.key}&gt;</code> بيوضح وظيفة الجزء، فالمستخدم يقدر يتنقل بين المناطق مباشرة.</span>`;
+            } else {
+                el.innerHTML = `<i class="fa-solid fa-volume-high text-rose-600 ml-1"></i> <span class="text-rose-800">قارئ الشاشة: «مجموعة… ${p.label}»</span><br><span class="text-[11px] text-slate-500">الصندوق العادي <code dir="ltr">&lt;div&gt;</code> مالوش معنى؛ قارئ الشاشة مش عارف ده رأس الصفحة ولا قائمة ولا محتوى رئيسي، فالمستخدم مضطر يسمع الصفحة كلها بالترتيب. (ولاحظ إن الشكل في الحالتين واحد — الفرق في <strong>المعنى</strong> مش المظهر).</span>`;
+            }
+        }
+
+        // ----- محاكي الشاشات -----
+        let curDevice = 'desktop';
+        const devices = {
+            desktop: { w: '100%', max: '640px', name: 'الكمبيوتر', cols: 3 },
+            tablet: { w: '70%', max: '420px', name: 'الجهاز اللوحي', cols: 2 },
+            phone: { w: '46%', max: '240px', name: 'الهاتف', cols: 1 }
+        };
+        function setDevice(d) { curDevice = d; renderDevice(); }
+        function renderDevice() {
+            const d = devices[curDevice];
+            const resp = document.getElementById('respToggle').checked;
+            ['desktop', 'tablet', 'phone'].forEach(k => {
+                document.getElementById('devBtn-' + k).className = k === curDevice
+                    ? "px-3 py-2 rounded-xl border-2 font-black transition border-beschool-orange bg-orange-50 text-beschool-navy"
+                    : "px-3 py-2 rounded-xl border-2 font-black transition border-slate-200 bg-white text-slate-500 hover:bg-slate-100";
+            });
+            const frame = document.getElementById('devFrame');
+            frame.style.width = d.w; frame.style.maxWidth = d.max;
+            const cols = resp ? d.cols : 3;
+            const small = curDevice !== 'desktop';
+            const fixedW = 600;
+            const navHtml = resp && curDevice === 'phone'
+                ? '<span class="px-2 py-1 rounded bg-white/20 text-[10px]"><i class="fa-solid fa-bars"></i></span>'
+                : '<span class="text-[9px] whitespace-nowrap">الرئيسية • الفعاليات • التسجيل • تواصل</span>';
+            const cards = ['مسابقة البرمجة', 'ورشة الذكاء الاصطناعي', 'يوم الروبوت'].map(t => `<div class="p-2 rounded-lg bg-orange-50 border border-orange-200"><div class="h-8 rounded bg-gradient-to-l from-beschool-orange to-amber-300 mb-1"></div><strong class="block text-[10px] text-beschool-navy font-black ${resp && curDevice === 'phone' ? 'text-xs' : ''}">${t}</strong></div>`).join('');
+            const inner = `<div class="bg-beschool-navy text-white px-2 py-1.5 flex items-center justify-between gap-2"><strong class="text-[11px] font-black whitespace-nowrap">نادي البرمجة</strong>${navHtml}</div><div class="p-2 grid gap-2" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cards}</div><div class="px-2 pb-2"><span class="block text-center rounded-lg bg-beschool-orange text-white font-black ${resp && curDevice === 'phone' ? 'py-2 text-xs' : 'py-1 text-[10px]'}">سجّل الآن</span></div>`;
+            frame.innerHTML = resp || !small ? inner : `<div class="overflow-hidden"><div style="width:${fixedW}px">${inner}</div></div>`;
+            const ex = document.getElementById('devExplain');
+            if (!resp && small) ex.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-600 ml-1"></i> <strong>بدون تصميم متجاوب على ${d.name}:</strong> الصفحة مصممة بعرض ثابت للكمبيوتر، فبتطلع برا الشاشة والمستخدم مضطر يكبّر ويسحب يمين وشمال، والكارت التالت وزر التسجيل مش باينين كويس. ده سبب الحاجة للتصميم المتجاوب: <strong>المواقع بيتم الوصول إليها من أجهزة متنوعة</strong>.`;
+            else if (resp) ex.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i> <strong>تصميم متجاوب على ${d.name}:</strong> التخطيط اتضبط <strong>تلقائياً</strong> — ${d.cols === 3 ? '3 أعمدة والقائمة كاملة' : d.cols === 2 ? 'عمودين بدل 3' : 'عمود واحد، والقائمة اتحولت لزر ☰، وزر التسجيل كبر عشان الصباع (الأولوية للجوال)'}. <strong>نفس المحتوى (HTML)</strong> لكن العرض اتغير حسب حجم الشاشة.`;
+            else ex.innerHTML = '<i class="fa-solid fa-circle-info text-blue-600 ml-1"></i> على الكمبيوتر الصفحة الثابتة شكلها كويس. جرّب تختار <strong>هاتف</strong> أو <strong>جهاز لوحي</strong> وشوف الفرق لما تشيل علامة التصميم المتجاوب.';
+        }
+
+        // ----- مختبر المكونات -----
+        const compTitles = ["مقدمة في البرمجة", "أساسيات الذكاء الاصطناعي", "تصميم الويب", "الأمن السيبراني", "قواعد البيانات", "الشبكات", "الروبوتات", "تحليل البيانات", "بايثون للمبتدئين", "الخوارزميات", "تطبيقات الموبايل", "الحوسبة السحابية"];
+        let cardStyle = 0;
+        const cardStyles = [
+            'bg-orange-50 border border-orange-200 text-beschool-navy',
+            'bg-beschool-navy text-white border border-beschool-navy',
+            'bg-emerald-50 border-2 border-dashed border-emerald-400 text-emerald-900'
+        ];
+        function changeCardStyle() { cardStyle = (cardStyle + 1) % cardStyles.length; updateComponents(true); }
+        function updateComponents(styled) {
+            const n = +document.getElementById('compCount').value;
+            document.getElementById('compCountVal').innerText = n;
+            const perCard = 6, compDef = 6, perUse = 1;
+            const scratch = n * perCard, reuse = compDef + perUse;
+            document.getElementById('compScratch').innerText = scratch + ' سطر';
+            document.getElementById('compReuse').innerText = reuse + ' سطر';
+            document.getElementById('compGrid').innerHTML = compTitles.slice(0, n).map(t => `<div class="p-2 rounded-lg text-[10px] font-black text-right transition ${cardStyles[cardStyle]}"><i class="fa-solid fa-book ml-1"></i>${t}</div>`).join('');
+            document.getElementById('compInsight').innerHTML = styled
+                ? '<i class="fa-solid fa-wand-magic-sparkles text-beschool-orange ml-1"></i> عدّلت <strong>المكوّن مرة واحدة</strong> فاتغيرت <strong>كل الكروت</strong> مع بعض! من غير مكوّن كنت هتعدّل كل كارت لوحده. ده معنى «مكونات قابلة لإعادة الاستخدام» في React.'
+                : `<i class="fa-solid fa-puzzle-piece text-beschool-orange ml-1"></i> مع ${n} كتب: من الصفر ≈ ${scratch} سطر مكرر، وبالمكوّن ≈ ${reuse} سطر (تعريف المكوّن + سطر يكرره على البيانات). كل ما الكتب تزيد، الفرق يكبر — ده معنى إن إطار العمل/المكتبة <strong>بيقلل العمل المتكرر</strong> ويخلي التطوير <strong>أكفأ</strong>. (الأرقام تقريبية للتوضيح).`;
+        }
+
+        const flashcards = [
+            { term: "HTML", en: "HyperText Markup Language", def: "تحدد بنية (هيكل) صفحة الويب، وتصف عناصر مثل العناوين والفقرات والصور والروابط. التشبيه: هيكل المبنى.", tag: "bg-orange-100 text-beschool-orange", back: "bg-beschool-orange" },
+            { term: "CSS", en: "Cascading Style Sheets", def: "تحدد مظهر صفحة الويب: الألوان، التخطيط، الحجم، الخطوط. التشبيه: الديكور الداخلي والخارجي للمبنى.", tag: "bg-blue-100 text-blue-800", back: "bg-blue-900" },
+            { term: "JavaScript", en: "JS", def: "تضيف السلوك والتفاعلية: تفعّل الاستجابات عند الضغط على الأزرار وتحديث جزء فقط من الشاشة. التشبيه: الكهرباء والسباكة.", tag: "bg-emerald-100 text-emerald-800", back: "bg-emerald-900" },
+            { term: "HTML الدلالية", en: "Semantic HTML", def: "استخدام عناصر توضح وظيفة أجزاء الصفحة: <header> أعلى، <nav> تنقل، <main> المحتوى الرئيسي، <footer> أسفل.", tag: "bg-orange-100 text-beschool-orange", back: "bg-beschool-navy" },
+            { term: "إمكانية الوصول", en: "Accessibility", def: "تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدامها، بمن فيهم ذوو الإعاقة.", tag: "bg-purple-100 text-purple-800", back: "bg-purple-900" },
+            { term: "تحسين محركات البحث", en: "SEO – Search Engine Optimization", def: "ممارسات تجعل الصفحة أيسر في الفهرسة والظهور في نتائج البحث. (HTML الدلالية قد تساعد لكنها لا تضمن ترتيباً أعلى).", tag: "bg-blue-100 text-blue-800", back: "bg-blue-900" },
+            { term: "التصميم المتجاوب", en: "Responsive Design", def: "مفهوم تصميمي يُضبط فيه التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة (كمبيوتر، هاتف، جهاز لوحي).", tag: "bg-emerald-100 text-emerald-800", back: "bg-emerald-900" },
+            { term: "الأولوية للجوال", en: "Mobile First", def: "مراعاة الشاشات الصغيرة منذ بداية التصميم، لأن كثيراً من الناس يستخدمون الويب عبر الهواتف.", tag: "bg-amber-100 text-amber-800", back: "bg-amber-900" },
+            { term: "إطار العمل", en: "Framework • React / Vue / Next.js", def: "بنية توفر مسبقاً وظائف ومكونات شائعة لتطوير أكفأ. React مكتبة مكونات، Vue بسيط وتدريجي، Next.js مبني على React ويوفر التوجيه.", tag: "bg-rose-100 text-rose-800", back: "bg-rose-900" }
+        ];
+        function escHtml(s) { return String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function renderFlashcards() {
+            document.getElementById('flashcardsGrid').innerHTML = flashcards.map((c, i) => `
+                <div class="flashcard perspective-1000 h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full transform-style-3d">
+                        <div class="backface-hidden absolute inset-0 bg-slate-50 rounded-2xl p-5 border border-beschool-border flex flex-col items-center justify-center text-center shadow-xs">
+                            <span class="text-[10px] font-black ${c.tag} px-2 py-0.5 rounded-full mb-2">المصطلح ${i + 1}</span>
+                            <h4 class="font-extrabold text-base text-beschool-navy">${c.term}<br><span class="text-xs font-mono text-beschool-muted">${c.en}</span></h4>
+                            <span class="text-[11px] text-beschool-muted mt-3"><i class="fa-solid fa-arrows-rotate ml-1"></i> انقر لرؤية التعريف</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 ${c.back} text-white rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                            <p class="text-xs leading-relaxed ${c.back === 'bg-beschool-orange' ? 'text-white' : 'text-slate-200'}">${escHtml(c.def)}</p>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        // ===================== حل كتاب التقييمات =====================
+        const taqSections = [
+            {
+                title: "الفترة الأولى — المهام الأدائية (الصفية)",
+                essays: [
+                    ["اشرح دور كل من HTML وCSS وJavaScript في بناء صفحة الويب.", "HTML تحدد بنية (هيكل) الصفحة وتصف عناصر مثل العناوين والفقرات والصور والروابط (مثل هيكل المبنى). CSS تحدد مظهر الصفحة من ألوان وتخطيط وحجم وخطوط (مثل الديكور الداخلي والخارجي). JavaScript تضيف السلوك والتفاعلية، فتفعّل الاستجابات عند الضغط على الأزرار وتحدّث جزءاً فقط من الشاشة (مثل الكهرباء والسباكة). وليس من الضروري أن تستخدم الصفحة الثلاث معاً؛ فذلك بحسب الوظائف التي تحتاجها."],
+                    ["لماذا تُعتبر لغة HTML الدلالية مهمة في بناء صفحات الويب؟", "لأنها تستخدم عناصر توضح وظيفة أجزاء الصفحة (مثل header وnav وmain وfooter)، فتحقق فائدتين: 1) إمكانية الوصول: تساعد قارئ الشاشة على فهم بنية الصفحة والتنقل فيها (مع الحاجة إلى ممارسات وصول أخرى). 2) فهم محركات البحث: قد تساعد محركات البحث على فهم بنية المحتوى بصورة أفضل، لكنها لا تضمن ترتيباً أعلى."]
+                ],
+                mcq: [
+                    ["لغة HTML مسؤولة عن:", "ب) الهيكل الأساسي للصفحة."],
+                    ["كل مما يلي من عناصر صفحة الويب الدلالية Semantic HTML ما عدا:", "ب) <E-mail> (لا يوجد عنصر دلالي بهذا الاسم؛ أما header وmain وfooter فعناصر دلالية)."]
+                ]
+            },
+            {
+                title: "الفترة الأولى — أداءات منزلية",
+                essays: [
+                    ["وضّح كيف يساعد التصميم المتجاوب في تحسين تجربة المستخدم.", "التصميم المتجاوب يضبط التخطيط تلقائياً وفقاً لحجم الشاشة (كمبيوتر، هاتف، جهاز لوحي)، فتتكيف الصفحة مع كل جهاز: يتحول العرض مثلاً إلى عمود واحد على الهاتف، وتكبر الأزرار والخطوط، فلا يضطر المستخدم إلى التكبير أو التمرير الأفقي، وبذلك تتحسن سهولة الاستخدام على كل الأجهزة."],
+                    ["وضّح ما الفائدة من استخدام إطار عمل (Framework) في تطوير الواجهة الأمامية.", "إطار العمل بنية توفر مسبقاً وظائف ومكونات شائعة الاستخدام، فلا يحتاج المطورون إلى كتابة كامل الكود من الصفر، ويمكنهم التطوير بكفاءة أكبر؛ كما يساعد على بناء الواجهة من مكونات قابلة لإعادة الاستخدام وتقليل العمل المتكرر (مثل React وVue وNext.js)."]
+                ],
+                mcq: [
+                    ["لغة CSS تُستخدم في:", "ج) تنسيق المظهر."],
+                    ["لغة JavaScript تضيف:", "ج) السلوك التفاعلي."]
+                ]
+            },
+            {
+                title: "الفترة الثانية — المهام الأدائية (الصفية)",
+                essays: [
+                    ["أعطِ مثالاً على عنصر HTML دلالي واكتب وظيفته.", "مثال: العنصر <nav> وظيفته تحديد قائمة التنقل بين أجزاء الموقع. (أمثلة أخرى مقبولة: <header> لأعلى الصفحة، <main> للمحتوى الرئيسي، <footer> لأسفل الصفحة)."],
+                    ["ناقش كيف تسهم CSS في تحسين المظهر البصري للصفحة.", "CSS تحدد مظهر الصفحة: الألوان (النص والخلفية)، والتخطيط (ترتيب العناصر في صفوف أو أعمدة أو شبكة)، والأحجام والمسافات، والخطوط. فتجعل المحتوى نفسه الذي بنته HTML منسقاً وجذاباً وسهل القراءة دون أن تغيّر المحتوى، مثل الديكور الداخلي والخارجي للمبنى."]
+                ],
+                mcq: [
+                    ["عنصر <header> في HTML الدلالية يُستخدم لـ:", "ج) رأس الصفحة."],
+                    ["التصميم المتجاوب يعني:", "أ) ضبط التخطيط وفقاً لأحجام الشاشات المختلفة."]
+                ]
+            },
+            {
+                title: "الفترة الثانية — أداءات منزلية",
+                essays: [
+                    ["ما الفرق بين مكتبة React وإطار Next.js؟", "React مكتبة JavaScript لبناء واجهات المستخدم من مكونات قابلة لإعادة الاستخدام وتحديثها عند تغير البيانات. أما Next.js فإطار عمل مبني على React لبناء تطبيقات ويب كاملة، ويوفر التوجيه (التنقل بين الصفحات) وطرقاً مختلفة لعرض الصفحات والعمل على الخادم والعميل. أي أن Next.js يضيف فوق React ما يلزم لبناء التطبيق."],
+                    ["لماذا يُعتبر نهج الأولوية للجوال مهماً في التصميم المتجاوب؟", "لأن كثيراً من الناس يستخدمون الويب عبر الهواتف، لذلك يراعي المطورون الشاشات الصغيرة منذ بداية التصميم؛ فتصبح الصفحة مناسبة لأكثر المستخدمين من البداية، ثم يُوسّع التخطيط للشاشات الأكبر."]
+                ],
+                mcq: [
+                    ["إطار العمل React يُستخدم لـ:", "أ) بناء واجهات المستخدم بمكونات قابلة لإعادة الاستخدام. (ملحوظة: الكتاب المدرسي يصف React بأنها مكتبة JavaScript)."],
+                    ["إطار العمل Next.js مبني على:", "ب) React."]
+                ]
+            },
+            {
+                title: "الفترة الثالثة — التقييمات الأسبوعية: النموذج (A)",
+                essays: [
+                    ["ناقش دور HTML في بناء صفحة الويب.", "HTML تحدد بنية (هيكل) صفحة الويب، وتصف عناصرها مثل العناوين والفقرات والصور والروابط، فهي التي تحمل المحتوى، وتعمل CSS وJavaScript على عناصرها. ويمكن أن تُستخدم وحدها في صفحة بسيطة. وتشبه هيكل المبنى. كما تتيح HTML الدلالية توضيح وظيفة أجزاء الصفحة (header وnav وmain وfooter)."],
+                    ["وضّح كيف تساعد CSS في تحسين المظهر.", "CSS تحدد مظهر الصفحة: الألوان، والتخطيط، والحجم، والخطوط؛ فتنسق المحتوى وتجعله منظماً وجذاباً وسهل القراءة دون تغيير المحتوى نفسه، وتُستخدم أيضاً في ضبط التخطيط حسب حجم الشاشة."],
+                    ["ما هو التصميم المتجاوب؟", "مفهوم تصميمي يُضبط فيه التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة مثل أجهزة الكمبيوتر والهواتف الذكية والأجهزة اللوحية، ليساعد الصفحة على التكيف وتحسين سهولة استخدامها."],
+                    ["ما فائدة استخدام إطار عمل؟", "يوفر مسبقاً وظائف ومكونات شائعة الاستخدام، فلا يكتب المطورون كامل الكود من الصفر، ويطورون تطبيقات الويب بكفاءة أكبر."]
+                ],
+                mcq: [
+                    ["تُستخدم لتحديد المظهر والتنسيق في صفحة الويب:", "ب) CSS."],
+                    ["أي من عناصر HTML التالية يُستخدم لتحديد القسم الرئيسي للمحتوى؟", "ج) <main>."],
+                    ["التصميم المتجاوب يعني:", "ب) ضبط التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة."],
+                    ["أي من التالي يُعتبر مكتبة JavaScript لبناء واجهات المستخدم؟", "أ) React."]
+                ]
+            },
+            {
+                title: "الفترة الثالثة — التقييمات الأسبوعية: النموذج (B)",
+                essays: [
+                    ["اشرح كيف تعمل HTML وCSS وJavaScript معاً لتكوين صفحة ويب متكاملة.", "تبني HTML الهيكل والمحتوى (عناوين، فقرات، صور، روابط، أزرار)، ثم تنسق CSS مظهر هذه العناصر (ألوان، تخطيط، خطوط، أحجام)، وتضيف JavaScript السلوك فتستجيب الصفحة للضغط والكتابة وتحدّث جزءاً من الشاشة. مثال: صفحة مكتبة؛ HTML تعرض قائمة الكتب ومربع البحث، وCSS تنسقها، وJavaScript تصفّي النتائج أثناء الكتابة. فالصفحة الحديثة تركيبة وليست تقنية واحدة."],
+                    ["اذكر مثالاً على عنصر HTML دلالي، واشرح فائدته في تحسين الوصول.", "مثال: <nav>. فائدته في تحسين الوصول: يخبر قارئ الشاشة أن هذا الجزء هو قائمة التنقل، فيستطيع المستخدم ذو الإعاقة البصرية فهم بنية الصفحة والقفز مباشرة إلى القائمة أو إلى المحتوى الرئيسي <main> دون سماع الصفحة كلها (مع الحاجة إلى ممارسات وصول أخرى أيضاً)."],
+                    ["اشرح مفهوم «الأولوية للجوال» في التصميم المتجاوب، ولماذا يُستخدم؟", "هو أن يراعي المطورون الشاشات الصغيرة (الهواتف) منذ بداية التصميم، ثم يُوسّعون التخطيط للشاشات الأكبر. ويُستخدم لأن كثيراً من الناس يستخدمون الويب عبر الهواتف."],
+                    ["اذكر اثنين من المكتبات والأطر الشائعة لتطوير الويب موضحاً خصائصها.", "1) React: مكتبة JavaScript لبناء واجهات المستخدم من مكونات قابلة لإعادة الاستخدام وتحديثها عند تغير البيانات. 2) Vue: له بنية بسيطة ويتيح بناء تطبيقات الويب تدريجياً بدءاً من ميزات صغيرة. (ويُقبل: Next.js إطار مبني على React يوفر التوجيه وطرقاً مختلفة لعرض الصفحات والعمل على الخادم والعميل)."]
+                ],
+                mcq: [
+                    ["أي من التقنيات التالية تُستخدم لبناء الهيكل الأساسي للصفحة؟", "ب) HTML."],
+                    ["العنصر <nav> في HTML يُستخدم لـ:", "ب) التنقل بين أجزاء الموقع."],
+                    ["ميزة التصميم المتجاوب الأساسية هي:", "ب) التكيف مع مختلف أحجام الشاشات."],
+                    ["يُعتبر إطار عمل مبني على React ويوفر التوجيه وطرق عرض الصفحات:", "أ) Next.js."]
+                ]
+            },
+            {
+                title: "الفترة الثالثة — التقييمات الأسبوعية: النموذج (C)",
+                essays: [
+                    ["كيف تُضيف JavaScript التفاعلية إلى صفحة الويب مع مثال عملي؟", "JavaScript تضيف السلوك: تستمع لأفعال المستخدم (ضغط زر، كتابة في حقل) وتستجيب لها، وتحدّث جزءاً فقط من الشاشة دون إعادة تحميل الصفحة كلها. مثال عملي: زر «سجّل» في صفحة نادٍ عند الضغط عليه يزيد عدّاد المسجلين المعروض فوراً، أو مربع بحث يصفّي قائمة الكتب أثناء الكتابة، أو التحقق من صحة البيانات المُدخلة في نموذج قبل إرساله."],
+                    ["اذكر فوائد استخدام HTML الدلالية بالنسبة لمحركات البحث.", "العناصر الدلالية (header وnav وmain وfooter) توضح وظيفة أجزاء الصفحة، فقد تساعد محركات البحث على فهم بنية المحتوى بصورة أفضل (أين المحتوى الرئيسي وأين القائمة والتذييل)، فتصبح الصفحة أيسر في الفهرسة (من ممارسات SEO). لكنها لا تضمن ترتيباً أعلى في نتائج البحث."],
+                    ["وضّح كيف يساعد التصميم المتجاوب في تحسين تجربة المستخدم على الهواتف الذكية.", "يضبط التخطيط تلقائياً لحجم شاشة الهاتف: يعرض المحتوى في عمود واحد، ويحوّل القائمة إلى زر قائمة، ويكبّر الأزرار والخطوط لتناسب اللمس، فلا يحتاج المستخدم إلى التكبير أو السحب الأفقي، وتصبح الصفحة أسهل في القراءة والاستخدام. ويرتبط بذلك نهج الأولوية للجوال."],
+                    ["ناقش دور إطار العمل Next.js في تطوير تطبيقات الويب الحديثة.", "Next.js إطار عمل مبني على React لبناء تطبيقات ويب؛ يوفر التوجيه (التنقل بين صفحات التطبيق) وطرقاً مختلفة لعرض الصفحات، ويتيح العمل على الخادم والعميل. وبذلك لا يكتب المطورون هذه الوظائف من الصفر، فيطورون بكفاءة أكبر مع الاستفادة من مكونات React القابلة لإعادة الاستخدام."]
+                ],
+                mcq: [
+                    ["أي من التقنيات التالية تُستخدم لإضافة السلوك التفاعلي للصفحة؟", "ج) JavaScript."],
+                    ["العنصر <footer> في HTML يُستخدم لـ:", "ب) عرض التذييل في أسفل الصفحة."],
+                    ["«الأولوية للجوال» في التصميم المتجاوب تعني:", "ب) تصميم الصفحة أولاً للشاشات الصغيرة مثل الهواتف."],
+                    ["أي مما يأتي يُعد إطار عمل JavaScript يتيح بناء التطبيقات تدريجياً؟", "ب) Vue."]
+                ]
+            }
+        ];
+        function renderTaq() {
+            document.getElementById('taqAccordion').innerHTML = taqSections.map((s, si) => `
+                <div class="rounded-xl border border-slate-200 overflow-hidden">
+                    <button onclick="toggleTaq(${si})" class="w-full p-3.5 bg-slate-50 hover:bg-orange-50 flex items-center justify-between text-right font-black text-beschool-navy transition">
+                        <span><i class="fa-solid fa-folder-open text-emerald-600 ml-1.5"></i> ${s.title}</span>
+                        <i id="taqIcon_${si}" class="fa-solid fa-chevron-down text-beschool-muted text-xs transition"></i>
+                    </button>
+                    <div id="taqBody_${si}" class="hidden p-4 space-y-3 bg-white">
+                        <strong class="block text-beschool-orange font-black text-xs"><i class="fa-solid fa-pen ml-1"></i> الأسئلة المقالية:</strong>
+                        ${s.essays.map((e, i) => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                                <p class="font-bold text-beschool-navy">${i + 1}. ${escHtml(e[0])}</p>
+                                <p class="text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-bold leading-relaxed">الإجابة: ${escHtml(e[1])}</p>
+                            </div>`).join('')}
+                        <strong class="block text-beschool-orange font-black text-xs pt-1"><i class="fa-solid fa-list-ol ml-1"></i> الأسئلة الموضوعية (اختيار من متعدد):</strong>
+                        ${s.mcq.map((m, i) => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-slate-700">
+                                <p class="font-bold text-beschool-navy">${i + 1}. ${escHtml(m[0])}</p>
+                                <p class="font-black text-emerald-700"><i class="fa-solid fa-circle-check ml-1"></i> ${escHtml(m[1])}</p>
+                            </div>`).join('')}
+                    </div>
+                </div>`).join('');
+        }
+        function toggleTaq(i) {
+            document.getElementById('taqBody_' + i).classList.toggle('hidden');
+            document.getElementById('taqIcon_' + i).classList.toggle('rotate-180');
+        }
+
+        // ===================== الملخص: نسخ واستماع =====================
+        function copySummaryTextL33() {
+            const summaryString = `
+ملخص الدرس 3-3: أساسيات تقنية الواجهة الأمامية
+منصة be;school مدرسة البرمجة
+1. HTML = البنية (هيكل المبنى): العناوين والفقرات والصور والروابط.
+2. CSS = المظهر (الديكور): الألوان والتخطيط والحجم والخطوط.
+3. JavaScript = السلوك (الكهرباء والسباكة): الاستجابة للأزرار وتحديث جزء من الشاشة.
+- ليس من الضروري أن تستخدم الصفحة الثلاث معاً.
+4. HTML الدلالية: عناصر توضح وظيفة أجزاء الصفحة (header أعلى، nav تنقل، main المحتوى الرئيسي، footer أسفل). فوائدها: إمكانية الوصول (قارئ الشاشة) وفهم محركات البحث (دون ضمان ترتيب أعلى).
+5. التصميم المتجاوب: التخطيط يُضبط تلقائياً حسب حجم الشاشة + نهج الأولوية للجوال.
+6. إطار العمل: وظائف ومكونات جاهزة لتطوير أكفأ. React مكتبة مكونات، Vue بسيط وتدريجي، Next.js مبني على React ويوفر التوجيه.
+7. الفكرة الرئيسة: الصفحة الحديثة تركيبة وليست تقنية واحدة.
+            `.trim();
+            const temp = document.createElement('textarea');
+            temp.value = summaryString;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            const label = document.getElementById('copyBtnLabel33');
+            label.innerText = "تم النسخ بنجاح!";
+            setTimeout(() => { label.innerText = "نسخ الملخص"; }, 2000);
+        }
+        let isTTSActive33 = false;
+        let preferredVoiceL33 = null;
+        function detectEgyptianVoiceL33() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            preferredVoiceL33 = voices.find(v => v.lang === 'ar-EG' || v.lang.includes('ar_EG') || v.name.includes('Egypt') || v.name.includes('Egyptian'))
+                               || voices.find(v => v.lang.startsWith('ar'))
+                               || null;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = detectEgyptianVoiceL33;
+            detectEgyptianVoiceL33();
+        }
+        function resetTTSUI33() {
+            isTTSActive33 = false;
+            document.getElementById('ttsIcon33').className = "fa-solid fa-volume-high";
+            document.getElementById('ttsLabel33').innerText = "استمع صوتياً للملخص (مصري سريع)";
+        }
+        function readSummaryAloudL33() {
+            if (!('speechSynthesis' in window)) return;
+            if (isTTSActive33) {
+                window.speechSynthesis.cancel();
+                resetTTSUI33();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const speechContent = "ملخص الدرس التالت من الوحدة التالتة: أساسيات تقنية الواجهة الأمامية، من منصة بي سكول مدرسة البرمجة. " +
+                "أولاً: عندنا تلات تقنيات. إتش تي إم إل بتبني الهيكل، زي العناوين والفقرات والصور والروابط، وده زي هيكل المبنى. وسي إس إس بتعمل المظهر، الألوان والتخطيط والخطوط، زي الديكور. وجافا سكريبت بتضيف السلوك، زي الزراير اللي بتستجيب وتحديث جزء من الشاشة، وده زي الكهربا والسباكة. وخلي بالك، مش لازم الصفحة تستخدم التلاتة مع بعض. " +
+                "ثانياً: إتش تي إم إل الدلالية، يعني عناصر بتوضح وظيفة كل جزء، زي هيدر فوق، وناف للتنقل، وماين للمحتوى الرئيسي، وفوتر تحت. وفايدتها إنها بتساعد قارئ الشاشة، وممكن تساعد محركات البحث تفهم المحتوى، لكن مش بتضمن ترتيب أعلى. " +
+                "ثالثاً: التصميم المتجاوب، التخطيط بيتظبط لوحده حسب حجم الشاشة، ومعاه نهج الأولوية للجوال. " +
+                "رابعاً: إطار العمل، بيديك وظايف ومكونات جاهزة فتطور أسرع. ريأكت مكتبة مكونات، وفيو بسيط وتدريجي، ونكست جي إس مبني على ريأكت. " +
+                "والخلاصة: الصفحة الحديثة تركيبة، مش تقنية واحدة.";
+
+            const utter = new SpeechSynthesisUtterance(speechContent);
+            utter.lang = 'ar-EG';
+            utter.rate = 1.18;
+            utter.pitch = 1.05;
+            if (!preferredVoiceL33) detectEgyptianVoiceL33();
+            if (preferredVoiceL33) utter.voice = preferredVoiceL33;
+            utter.onend = resetTTSUI33;
+            utter.onerror = resetTTSUI33;
+            window.speechSynthesis.speak(utter);
+            isTTSActive33 = true;
+            document.getElementById('ttsIcon33').className = "fa-solid fa-pause text-beschool-orange";
+            document.getElementById('ttsLabel33').innerText = "إيقاف الاستماع";
+        }
+
+        // بنك الـ 50 سؤالاً المشتقة من كتاب الوزارة وكتاب الأداءات والتقييمات (توزيع متوازن للخيارات أ، ب، ج، د)
+        const quizBank = [
+            ["مفهوم أساسي", "ما التقنية التي تحدد بنية (هيكل) صفحة الويب وتصف عناصر مثل العناوين والفقرات والصور والروابط؟", ["CSS", "HTML", "JavaScript", "Next.js"], 1, "HTML = البنية = هيكل المبنى."],
+            ["مفهوم أساسي", "في تشبيه الكتاب للمبنى، ماذا تقابل لغة CSS؟", ["هيكل المبنى", "أنظمة الكهرباء والسباكة", "مهندس يصمم المبنى من الصفر", "الديكور الداخلي والخارجي للمبنى"], 3, "HTML هيكل • CSS ديكور • JS كهرباء وسباكة."],
+            ["مفهوم أساسي", "في تشبيه الكتاب للمبنى، ماذا تقابل لغة JavaScript؟", ["أنظمة الكهرباء والسباكة في المبنى", "هيكل المبنى", "الديكور الداخلي والخارجي", "مخطط الأرض التي سيُبنى عليها"], 0, "JS = السلوك = الكهرباء والسباكة."],
+            ["أسئلة التقييمات", "لغة CSS تُستخدم في:", ["بناء الهيكل", "إضافة التفاعل", "تنسيق المظهر", "إدارة قواعد البيانات"], 2, "من كتاب التقييمات (الفترة الأولى - أداءات منزلية)."],
+            ["أسئلة التقييمات", "لغة JavaScript تضيف:", ["العناوين والفقرات", "السلوك التفاعلي", "الألوان والخطوط", "عناصر دلالية"], 1, "من كتاب التقييمات (الفترة الأولى)."],
+            ["أسئلة التقييمات", "لغة HTML مسؤولة عن:", ["المظهر البصري", "السلوك التفاعلي", "تحسين الأداء", "الهيكل الأساسي للصفحة"], 3, "من كتاب التقييمات (الفترة الأولى - المهام الأدائية)."],
+            ["أسئلة التقييمات", "كل مما يلي من عناصر صفحة الويب الدلالية (Semantic HTML) ما عدا:", ["&lt;header&gt;", "&lt;main&gt;", "&lt;E-mail&gt;", "&lt;footer&gt;"], 2, "العناصر الدلالية في الدرس: header وnav وmain وfooter."],
+            ["أسئلة التقييمات", "العنصر &lt;header&gt; في HTML الدلالية يُستخدم لـ:", ["المحتوى الرئيسي", "التنقل", "رأس الصفحة (أعلى الصفحة)", "أسفل الصفحة"], 2, "header = رأس، nav = تنقل، main = رئيسي، footer = تذييل."],
+            ["أسئلة التقييمات", "أي من عناصر HTML التالية يُستخدم لتحديد القسم الرئيسي للمحتوى؟", ["&lt;header&gt;", "&lt;main&gt;", "&lt;footer&gt;", "&lt;nav&gt;"], 1, "main = المحتوى الرئيسي."],
+            ["أسئلة التقييمات", "العنصر &lt;nav&gt; في HTML يُستخدم لـ:", ["عرض المحتوى الرئيسي", "عرض العنوان الرئيسي", "عرض التذييل", "التنقل بين أجزاء الموقع"], 3, "nav اختصار navigation."],
+            ["أسئلة التقييمات", "العنصر &lt;footer&gt; في HTML يُستخدم لـ:", ["عرض التذييل في أسفل الصفحة", "عرض المحتوى الرئيسي", "عرض العنوان الرئيسي", "التنقل بين أجزاء الموقع"], 0, "foot = قدم = أسفل."],
+            ["أسئلة التقييمات", "التصميم المتجاوب يعني:", ["جعل الصفحة تعمل فقط على أجهزة الكمبيوتر", "استخدام JavaScript لإضافة تفاعلية", "ضبط التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة", "تحسين سرعة الخادم"], 2, "متجاوب = يتكيف مع حجم الشاشة."],
+            ["أسئلة التقييمات", "ميزة التصميم المتجاوب الأساسية هي:", ["تحسين سرعة الخادم", "التكيف مع مختلف أحجام الشاشات", "إضافة تفاعلية باستخدام JavaScript", "تحسين محركات البحث"], 1, "من النموذج (B)."],
+            ["أسئلة التقييمات", "«الأولوية للجوال» في التصميم المتجاوب تعني:", ["تصميم الصفحة أولاً للشاشات الصغيرة مثل الهواتف", "تصميم الصفحة أولاً لأجهزة الكمبيوتر", "استخدام JavaScript لإضافة تفاعلية", "تحسين سرعة الخادم"], 0, "Mobile First = الشاشة الصغيرة أولاً."],
+            ["أسئلة التقييمات", "أي من التالي يُعتبر مكتبة JavaScript لبناء واجهات المستخدم؟", ["React", "HTML", "CSS", "SQL"], 0, "React = مكتبة واجهات مستخدم."],
+            ["أسئلة التقييمات", "إطار العمل Next.js مبني على:", ["Vue", "CSS", "React", "HTML"], 2, "Next.js = React + توجيه + طرق عرض."],
+            ["أسئلة التقييمات", "إطار يُعتبر مبنياً على React ويوفر التوجيه وطرق عرض الصفحات:", ["Vue", "Next.js", "HTML", "CSS"], 1, "من النموذج (B)."],
+            ["أسئلة التقييمات", "أي مما يأتي يُعد إطار عمل JavaScript يتيح بناء التطبيقات تدريجياً؟", ["React", "Next.js", "HTML", "Vue"], 3, "Vue = بسيط + تدريجي."],
+            ["أسئلة التقييمات", "أي من التقنيات التالية تُستخدم لإضافة السلوك التفاعلي للصفحة؟", ["JavaScript", "HTML", "CSS", "SQL"], 0, "من النموذج (C)."],
+            ["أسئلة التقييمات", "تُستخدم لتحديد المظهر والتنسيق في صفحة الويب:", ["HTML", "JavaScript", "CSS", "JSON"], 2, "من النموذج (A)."],
+            ["أسئلة الكتاب المدرسي", "من «تدرّب 1»: ما الاختصار المكوّن من ثلاثة أحرف للتقنية التي تحدد مظهر صفحة الويب؟", ["HTML", "SEO", "JS", "CSS"], 3, "HTML 4 أحرف للبنية، CSS 3 أحرف للمظهر."],
+            ["أسئلة الكتاب المدرسي", "من «تدرّب 2»: أي خيار لا يمثل فائدة مناسبة لاستخدام HTML الدلالية؟", ["يمكن لبرامج قارئ الشاشة فهم بنية الصفحة بشكل صحيح", "يمكن لمحركات البحث فهم محتوى صفحة الويب بسهولة أكبر", "يصبح إيصال المعلومات أسهل للمستخدمين ذوي الإعاقة البصرية", "تصبح سرعة عرض صفحة الويب أسرع بالضرورة"], 3, "انتبه لكلمة «بالضرورة»."],
+            ["أسئلة الكتاب المدرسي", "من «تدرّب 2»: أي خيار يصف إطار العمل بأنسب شكل؟", ["بنية تجعل تطوير تطبيقات الويب أكثر كفاءة", "لغة لتحديد بنية صفحة الويب", "تقنية لتشفير البيانات وإرسالها بأمان", "مفهوم تصميمي لدعم أحجام الشاشات المختلفة"], 0, "إطار العمل = كفاءة التطوير."],
+            ["أسئلة الكتاب المدرسي", "من «تمارين 3»: أي سبب يصف بأنسب شكل الحاجة إلى التصميم المتجاوب؟", ["لتحسين سرعة عرض المواقع الإلكترونية", "لرفع الترتيب في محركات البحث", "لأن المواقع يتم الوصول إليها من أجهزة متنوعة كالكمبيوتر والهواتف والأجهزة اللوحية", "لإضافة سلوك إلى صفحات الويب"], 2, "متجاوب = أجهزة متنوعة."],
+            ["أسئلة الكتاب المدرسي", "من «تمارين 3»: «التحقق من صحة المحتويات المُدخلة في نموذج» تقوم به:", ["HTML", "JavaScript", "CSS", "التصميم المتجاوب"], 1, "إجابة الكتاب: جـ JavaScript."],
+            ["أسئلة الكتاب المدرسي", "من «تمارين 3»: «تحديد لون خلفية الصفحة بأكملها» تقوم به:", ["HTML", "JavaScript", "Next.js", "CSS"], 3, "اللون = مظهر = CSS."],
+            ["أسئلة الكتاب المدرسي", "من «تمارين 3»: «وضع الصور والروابط» في الصفحة تقوم به:", ["HTML", "CSS", "JavaScript", "React"], 0, "الكتاب: HTML يصف عناصر مثل العناوين والفقرات والصور والروابط."],
+            ["مفهوم أساسي", "ما المقصود بـ HTML الدلالية (Semantic HTML)؟", ["استخدام صناديق عادية لكل أجزاء الصفحة", "استخدام عناصر توضح وظيفة أجزاء الصفحة", "استخدام CSS لتلوين العناوين", "إضافة أزرار تفاعلية بـ JavaScript"], 1, "دلالي = له معنى/وظيفة."],
+            ["مفهوم أساسي", "ما «إمكانية الوصول (Accessibility)» كما عرّفها الكتاب؟", ["ممارسات تجعل الصفحة أيسر في الفهرسة والظهور في نتائج البحث", "تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدامها، بمن فيهم ذوو الإعاقة", "ضبط التخطيط تلقائياً حسب حجم الشاشة", "سرعة الوصول إلى الخادم عبر الإنترنت"], 1, "Accessibility = للجميع."],
+            ["مفهوم أساسي", "ما SEO كما عرّفه الكتاب؟", ["تصميم الواجهة لتناسب ذوي الإعاقة", "إطار عمل مبني على React", "لغة لتحديد مظهر الصفحة", "ممارسات تجعل الصفحة أيسر في الفهرسة والظهور في نتائج البحث"], 3, "SEO = تحسين محركات البحث."],
+            ["مفهوم أساسي", "ما المقصود بإطار العمل (Framework) في الدرس؟", ["بنية توفر مسبقاً وظائف ومكونات شائعة الاستخدام لجعل تطوير تطبيقات الويب أكثر كفاءة", "لغة تحدد مظهر صفحة الويب", "مفهوم يضبط التخطيط حسب حجم الشاشة", "عنصر HTML يوضح وظيفة جزء من الصفحة"], 0, "إطار = جاهز + كفاءة."],
+            ["مفهوم أساسي", "عند استخدام إطار عمل، ماذا يحدث؟", ["يتوقف المطورون عن استخدام HTML نهائياً", "تصبح الصفحة متجاوبة تلقائياً دون أي تصميم", "لا يحتاج المطورون إلى كتابة كامل الكود من الصفر ويمكنهم التطوير بكفاءة أكبر", "يضمن الموقع أعلى ترتيب في محركات البحث"], 2, "إطار العمل يقلل كتابة الكود من الصفر."],
+            ["بما تفسر / علل", "علّل: «ليس من الضروري أن تستخدم صفحة الويب HTML وCSS وJavaScript كلها معاً».", ["لأن CSS يمكنها بناء الهيكل بدلاً من HTML", "لأن الصفحة تستخدم التقنيات بحسب الوظائف التي تحتاج إليها؛ فقد تكفي HTML وحدها", "لأن JavaScript تغني عن HTML وCSS دائماً", "لأن المتصفحات لا تفهم أكثر من تقنية واحدة"], 1, "حسب الوظائف المطلوبة."],
+            ["بما تفسر / علل", "علّل: HTML الدلالية مفيدة لمستخدمي قارئ الشاشة.", ["لأنها تكبّر الخطوط تلقائياً", "لأنها تقرأ الصفحة بصوت أعلى", "لأنها تجعل الصفحة تُحمّل أسرع", "لأنها توضح وظيفة أجزاء الصفحة فيفهم قارئ الشاشة بنيتها ويتنقل فيها"], 3, "إمكانية الوصول."],
+            ["بما تفسر / علل", "لماذا قال الكتاب إن HTML الدلالية «قد» تساعد محركات البحث ولكنها «لا تضمن ترتيباً أعلى»؟", ["لأن محركات البحث لا تقرأ HTML إطلاقاً", "لأن الدلالية تخص المظهر فقط", "لأنها تساعد على فهم بنية المحتوى فقط، والترتيب يعتمد على عوامل أخرى", "لأنها تعمل على الهواتف فقط"], 2, "قد تساعد ≠ تضمن."],
+            ["بما تفسر / علل", "علّل: يراعي المطورون الشاشات الصغيرة منذ بداية التصميم (الأولوية للجوال).", ["لأن الهواتف لا تدعم CSS", "لأن أجهزة الكمبيوتر لم تعد تُستخدم", "لأن كثيراً من الناس يستخدمون الويب عبر الهواتف", "لأن JavaScript تعمل على الهواتف فقط"], 2, "انتشار الهواتف."],
+            ["بما تفسر / علل", "لماذا يُعد استخدام &lt;main&gt; و&lt;nav&gt; أفضل من صناديق عادية &lt;div&gt; لكل أجزاء الصفحة؟", ["لأن &lt;div&gt; لا يمكن تنسيقه بـ CSS", "لأن الصندوق العادي لا يوضح وظيفة الجزء، بينما العنصر الدلالي يوضحها", "لأن &lt;main&gt; و&lt;nav&gt; يغيّران ألوان الصفحة تلقائياً", "لأن &lt;div&gt; يجعل الصفحة غير متجاوبة"], 1, "توقف وفكر بجوار المثال المحلول."],
+            ["فكر كمهندس / اتخاذ قرار", "صفحة مكتبة تعرض قائمة كتب وتُصفّي النتائج أثناء كتابة المستخدم في مربع البحث. أي تقنية مسؤولة عن التصفية أثناء الكتابة؟", ["HTML", "CSS", "HTML الدلالية", "JavaScript"], 3, "سؤال نمط الامتحان."],
+            ["فكر كمهندس / اتخاذ قرار", "نادٍ طلابي يريد «عدّاد تسجيل حي» يعرض عدد المسجلين ويتحدّث. ما التقنية التي تجعل العدّاد يتحدّث؟", ["JavaScript", "HTML", "CSS", "التصميم المتجاوب"], 0, "فكّر كمهندس."],
+            ["فكر كمهندس / اتخاذ قرار", "في صفحة النادي، «ألوان النادي وتخطيطه» تقوم بها:", ["HTML", "JavaScript", "CSS", "Next.js"], 2, "فكّر كمهندس."],
+            ["فكر كمهندس / اتخاذ قرار", "ما الاختيار الصحيح الذي أوصى به الكتاب في ورشة «فكّر كمهندس» لصفحة النادي؟", ["كتابة كل شيء في ملف واحد", "استخدام HTML وCSS وJavaScript كلاً حسب دوره الصحيح", "استخدام CSS فقط لأنها تكفي لكل شيء", "الاستغناء عن HTML واستخدام JavaScript"], 1, "☑ كلٌّ حسب دوره."],
+            ["فكر كمهندس / اتخاذ قرار", "موقع إخباري يريد أن يعمل جيداً على الهاتف. أي اختيار يحقق ذلك؟", ["تصميم متجاوب يعرض الأخبار في عمود واحد على الشاشة الصغيرة", "تثبيت عرض الصفحة على مقاس الكمبيوتر", "إضافة المزيد من الأزرار التفاعلية", "استبدال كل العناصر الدلالية بصناديق عادية"], 0, "طبّق ما تعلمته."],
+            ["فكر كمهندس / اتخاذ قرار", "نفس الموقع الإخباري يريد أن يفهم محرك البحث بنية صفحاته. أي اختيار مناسب؟", ["استخدام عناصر دلالية مثل &lt;main&gt; و&lt;nav&gt; و&lt;header&gt;", "تغيير ألوان العناوين", "وضع كل الأخبار داخل صناديق &lt;div&gt; بلا معنى", "إضافة عدّاد زوار بـ JavaScript"], 0, "طبّق ما تعلمته."],
+            ["فكر كمهندس / اتخاذ قرار", "فريق يكرر كارت المنتج نفسه مئات المرات في المتجر ويريد تعديل شكله بسرعة. ما الأنسب؟", ["نسخ كود الكارت يدوياً لكل منتج", "الاستغناء عن CSS", "استخدام مكتبة مثل React لبناء الكارت كمكوّن قابل لإعادة الاستخدام", "إلغاء التصميم المتجاوب"], 2, "مكونات قابلة لإعادة الاستخدام."],
+            ["مفهوم أساسي", "أي عبارة صحيحة عن React وNext.js؟", ["Next.js مكتبة، وReact إطار مبني عليها", "React مكتبة لبناء واجهات المستخدم، وNext.js إطار مبني عليها لبناء تطبيقات ويب", "React وNext.js لغتان لتحديد مظهر الصفحة", "React مبنية على Vue"], 1, "React مكتبة ← Next.js إطار فوقها."],
+            ["مفهوم أساسي", "ما الذي يميّز «الواجهة الأمامية الحديثة» عن مجرد HTML وCSS وJavaScript وفق الدرس؟", ["قواعد البيانات والخوادم", "التشفير والمصادقة", "الطباعة الورقية للصفحات", "HTML الدلالية والتصميم المتجاوب وأطر العمل"], 3, "ذات معنى + قابلة للتكيف + فعّالة."],
+            ["مفهوم أساسي", "أي وصف يطابق «تحديث جزء فقط من الشاشة عند الضغط على زر»؟", ["سلوك تضيفه JavaScript", "بنية تضيفها HTML", "مظهر تضيفه CSS", "عنصر دلالي اسمه &lt;main&gt;"], 0, "جدول الأدوار."],
+            ["أسئلة الكتاب المدرسي", "من «تمارين 3»: «تغيير لون النص وحجمه» تقوم به:", ["HTML", "JavaScript", "CSS", "HTML الدلالية"], 2, "إجابة الكتاب: ب CSS."],
+            ["فكر كمهندس / اتخاذ قرار", "مطوّر استخدم HTML فقط لصفحة نصية بسيطة بلا ألوان خاصة ولا أزرار تفاعلية. ما الحكم الصحيح؟", ["خطأ؛ لا تعمل أي صفحة دون CSS", "خطأ؛ لا تعمل أي صفحة دون JavaScript", "خطأ؛ يجب استخدام إطار عمل دائماً", "مقبول؛ فالصفحة تستخدم التقنيات بحسب الوظائف التي تحتاج إليها"], 3, "ليس من الضروري استخدام الثلاث معاً."],
+            ["ختام الدرس 3-3", "ما الخلاصة المتكاملة للدرس 3-3؟", ["صفحة الويب تقنية واحدة هي HTML فقط ولا تحتاج غيرها أبداً", "JavaScript تكفي وحدها لبناء الصفحة وتنسيقها", "أطر العمل تلغي الحاجة إلى فهم HTML وCSS", "HTML تبني البنية، وCSS تنسق المظهر، وJavaScript تضيف السلوك؛ وتجعل HTML الدلالية والتصميم المتجاوب وأطر العمل الواجهة ذات معنى وقابلة للتكيف وفعّالة"], 3, "تركيبة لا تقنية واحدة."]
+        ].map(([type, q, choices, correctIndex, hint]) => ({ type, q, choices, correctIndex, hint }));
+        // INSTANT_FEEDBACK_V1: per-choice explanations [why each option is right/wrong]
+        const QUIZ_WHY = [["CSS تحدد المظهر (الألوان والتخطيط)، لا البنية.", "HTML تحدد البنية (الهيكل) وتصف العناوين والفقرات والصور والروابط.", "JavaScript تضيف السلوك والتفاعل، لا البنية.", "Next.js إطار عمل مبني على React، وليس التقنية الأساسية للبنية."], ["هيكل المبنى هو تشبيه HTML.", "الكهرباء والسباكة تشبيه JavaScript (السلوك).", "هذا ليس من تشبيهات الكتاب الثلاثة.", "CSS = المظهر = الديكور الداخلي والخارجي."], ["JavaScript تجعل الصفحة «تشتغل» وتستجيب، مثل الكهرباء والسباكة.", "الهيكل = HTML.", "الديكور = CSS.", "ليس من تشبيهات الكتاب."], ["بناء الهيكل وظيفة HTML.", "إضافة التفاعل وظيفة JavaScript.", "CSS تحدد الألوان والتخطيط والحجم والخطوط = المظهر.", "قواعد البيانات ليست من تقنيات الواجهة الأمامية الثلاث."], ["العناوين والفقرات بنية = HTML.", "JavaScript = السلوك والتفاعلية.", "الألوان والخطوط مظهر = CSS.", "العناصر الدلالية جزء من HTML."], ["المظهر البصري = CSS.", "السلوك التفاعلي = JavaScript.", "تحسين الأداء ليس الدور المميز لـ HTML في الدرس.", "HTML تبني الهيكل الأساسي."], ["&lt;header&gt; عنصر دلالي لأعلى الصفحة.", "&lt;main&gt; عنصر دلالي للمحتوى الرئيسي.", "لا يوجد عنصر دلالي اسمه &lt;E-mail&gt;؛ فهو الخيار الخارج عن المجموعة.", "&lt;footer&gt; عنصر دلالي لأسفل الصفحة."], ["المحتوى الرئيسي = &lt;main&gt;.", "التنقل = &lt;nav&gt;.", "&lt;header&gt; في أعلى الصفحة.", "أسفل الصفحة = &lt;footer&gt;."], ["&lt;header&gt; لأعلى الصفحة.", "&lt;main&gt; للمحتوى الرئيسي.", "&lt;footer&gt; لأسفل الصفحة.", "&lt;nav&gt; للتنقل."], ["المحتوى الرئيسي = &lt;main&gt;.", "رأس الصفحة = &lt;header&gt;.", "التذييل = &lt;footer&gt;.", "nav = navigation = التنقل."], ["footer = أسفل الصفحة.", "المحتوى الرئيسي = &lt;main&gt;.", "العنوان/الرأس = &lt;header&gt;.", "التنقل = &lt;nav&gt;."], ["عكس الفكرة تماماً؛ المتجاوب يدعم كل الأجهزة.", "هذا دور JavaScript، لا التصميم المتجاوب.", "هذا تعريف الكتاب للتصميم المتجاوب.", "سرعة الخادم ليست موضوع التصميم المتجاوب."], ["لا علاقة له بسرعة الخادم.", "الميزة الأساسية: التكيف مع أحجام الشاشات وتحسين سهولة الاستخدام.", "التفاعلية = JavaScript.", "ليس هذا هدفه الأساسي في الدرس."], ["المطورون يراعون الشاشات الصغيرة منذ بداية التصميم.", "العكس؛ الأولوية للجوال لا للكمبيوتر.", "ليس له علاقة بالتفاعلية.", "ليس له علاقة بالخادم."], ["React مكتبة JavaScript لبناء واجهات المستخدم من مكونات.", "HTML لغة بنية، لا مكتبة JavaScript.", "CSS للمظهر، لا مكتبة JavaScript.", "SQL لقواعد البيانات."], ["Vue إطار منفصل، وNext.js ليس مبنياً عليه.", "CSS لغة تنسيق، لا يُبنى عليها إطار عمل.", "Next.js إطار مبني على React.", "HTML لغة بنية، وNext.js مبني على React."], ["Vue ليس مبنياً على React.", "Next.js يوفر التوجيه وطرقاً مختلفة لعرض الصفحات والعمل على الخادم والعميل.", "HTML ليست إطار عمل.", "CSS ليست إطار عمل."], ["React وصفه الكتاب بمكونات قابلة لإعادة الاستخدام، لا بالبناء التدريجي.", "Next.js مبني على React ويوفر التوجيه.", "HTML ليست إطار عمل.", "Vue له بنية بسيطة ويتيح البناء تدريجياً بدءاً من ميزات صغيرة."], ["JavaScript = السلوك التفاعلي.", "HTML للبنية.", "CSS للمظهر.", "SQL لقواعد البيانات."], ["HTML للبنية.", "JavaScript للسلوك.", "CSS = المظهر والتنسيق.", "JSON صيغة لتبادل البيانات، ليست للتنسيق."], ["HTML أربعة أحرف وتحدد البنية.", "SEO = تحسين محركات البحث.", "JS حرفان وتضيف السلوك.", "CSS = ثلاثة أحرف = المظهر."], ["فائدة صحيحة (إمكانية الوصول).", "فائدة صحيحة (فهم محركات البحث).", "فائدة صحيحة (إمكانية الوصول).", "HTML الدلالية لا تضمن سرعة عرض أعلى؛ فهذه ليست فائدتها."], ["إطار العمل يوفر وظائف ومكونات جاهزة لتطوير أكفأ.", "هذه HTML.", "التشفير ليس من موضوع الدرس.", "هذا التصميم المتجاوب."], ["السرعة ليست سبب الحاجة إليه في الدرس.", "ليس الهدف رفع الترتيب.", "السبب الحقيقي: تنوع الأجهزة وأحجام الشاشات.", "إضافة السلوك = JavaScript."], ["HTML تبني حقول النموذج، لكن التحقق التفاعلي سلوك.", "فحص المدخلات والاستجابة لها سلوك = JavaScript.", "CSS لتنسيق شكل النموذج فقط.", "المتجاوب يضبط التخطيط حسب الشاشة."], ["HTML للبنية والمحتوى.", "JavaScript للسلوك.", "Next.js إطار لبناء التطبيقات، لا لتحديد لون الخلفية.", "لون الخلفية مظهر = CSS."], ["الصور والروابط عناصر في بنية الصفحة = HTML.", "CSS تنسق شكل الصور والروابط، لكنها لا تضعها.", "JavaScript للسلوك.", "React مكتبة لبناء الواجهات، والسؤال عن التقنية الأساسية."], ["الصناديق العادية لا توضح الوظيفة؛ هذا عكس الدلالية.", "تعريف الكتاب: عناصر توضح وظيفة أجزاء الصفحة مثل header وnav وmain وfooter.", "هذا تنسيق مظهر.", "هذا سلوك."], ["هذا تعريف SEO.", "تعريف الكتاب في المصطلحات الأساسية.", "هذا التصميم المتجاوب.", "ليس هذا معناها في الدرس."], ["هذه إمكانية الوصول.", "هذا Next.js.", "هذه CSS.", "SEO = Search Engine Optimization = تحسين محركات البحث."], ["تعريف الكتاب بالنص.", "هذه CSS.", "هذا التصميم المتجاوب.", "هذا عنصر دلالي."], ["أطر العمل ما زالت تُنتج صفحات تستخدم HTML.", "التجاوب مفهوم تصميمي مستقل.", "هذه فائدة إطار العمل كما في الكتاب.", "لا شيء يضمن الترتيب الأعلى."], ["CSS لا تبني الهيكل.", "الكتاب: يمكن أن تستخدم الصفحة HTML وحده، أو HTML مع CSS وJavaScript بحسب الوظائف.", "JavaScript تضيف السلوك ولا تغني عن البنية.", "المتصفحات تفهم الثلاث معاً."], ["تكبير الخط مظهر = CSS.", "قارئ الشاشة برنامج مستقل، والدلالية لا تغيّر الصوت.", "السرعة ليست فائدة مضمونة.", "العناصر مثل nav وmain تخبر قارئ الشاشة بوظيفة كل جزء."], ["محركات البحث تقرأ HTML بالفعل.", "الدلالية تخص المعنى لا المظهر.", "فهم البنية شيء، والترتيب الأعلى شيء آخر لا تضمنه.", "لا علاقة لها بنوع الجهاز."], ["الهواتف تدعم CSS.", "الكمبيوتر ما زال مستخدماً؛ لكن الجوال منتشر جداً.", "هذا تعليل الكتاب بالنص.", "JavaScript تعمل على كل الأجهزة."], ["&lt;div&gt; يمكن تنسيقه بـ CSS بسهولة.", "الفرق في المعنى، لا في الشكل.", "العناصر الدلالية لا تغيّر الألوان.", "التجاوب لا يتعلق بنوع العنصر."], ["HTML تحمل قائمة الكتب ومربع البحث فقط.", "CSS تنسق شكل القائمة.", "الدلالية توضح الوظيفة ولا تصفّي النتائج.", "التصفية أثناء الكتابة سلوك تفاعلي يحدّث جزءاً من الشاشة."], ["العدّاد الحي سلوك يتحدّث = JavaScript.", "HTML تضع الزر ومكان الرقم فقط.", "CSS تلوّن الزر والرقم.", "المتجاوب يضبط التخطيط فقط."], ["HTML للمحتوى (قائمة الفعاليات).", "JavaScript للعدّاد الحي.", "الألوان والتخطيط = مظهر = CSS.", "Next.js ليس المسؤول عن الألوان."], ["هذا الاختيار الخاطئ في الورشة.", "فصل الأدوار أوضح وأسهل في التعديل والصيانة.", "CSS لا تضيف السلوك ولا البنية.", "لا صفحة بدون بنية HTML."], ["التخطيط يتكيف مع الهاتف.", "سيضطر المستخدم للتكبير والسحب.", "التفاعل لا يحل مشكلة حجم الشاشة.", "هذا يضر إمكانية الوصول ولا يحل مشكلة الهاتف."], ["HTML الدلالية قد تساعد محركات البحث على فهم البنية.", "الألوان مظهر لا يفيد فهم البنية.", "الصناديق العادية لا توضح الوظيفة.", "العدّاد سلوك، لا علاقة له بفهم البنية."], ["عمل متكرر ومرهق في التعديل.", "CSS مطلوبة للمظهر.", "يُعدّل المكوّن مرة واحدة فيتغير في كل مكان.", "لا علاقة له بإعادة الاستخدام."], ["العكس هو الصحيح.", "نص إجابة السؤال الرئيسي في الكتاب.", "المظهر = CSS.", "React ليست مبنية على Vue."], ["هذه ليست من الواجهة الأمامية في الدرس.", "هذه من وحدة الأمن السيبراني.", "ليست من الدرس.", "الفكرة الأساسية: الواجهة الحديثة تضيف هذه الثلاثة."], ["الكتاب: JavaScript تفعّل الاستجابات وتحديثات جزء فقط من الشاشة.", "HTML لا تحدّث الشاشة.", "CSS لا تستجيب للضغط بتحديث البيانات.", "&lt;main&gt; يحدد المحتوى الرئيسي فقط."], ["HTML تحدد أن هذا نص (عنوان أو فقرة) لا لونه وحجمه.", "JavaScript للسلوك والتفاعل.", "لون النص وحجمه مظهر = CSS.", "الدلالية توضح وظيفة الأجزاء لا ألوانها."], ["الصفحة تعمل بشكل المتصفح الافتراضي دون CSS.", "JavaScript تُضاف فقط عند الحاجة للسلوك.", "إطار العمل لتطوير أكفأ وليس شرطاً لكل صفحة.", "الكتاب: يمكن أن تستخدم الصفحة HTML وحده بحسب الوظائف المطلوبة."], ["قد تكفي HTML أحياناً، لكن الصفحة الحديثة تركيبة.", "JavaScript للسلوك فقط.", "أطر العمل تُسرّع التطوير ولا تلغي فهم الأساسيات.", "هذه الخلاصة بالنص من الكتاب."]];
+        // ===== Instant answer feedback (replaces per-question hints) =====
+        quizBank.forEach((it, i) => { it.why = (typeof QUIZ_WHY !== 'undefined' && QUIZ_WHY[i]) ? QUIZ_WHY[i] : []; });
+        const FB_TXT = { letters: ['أ','ب','ج','د'], align: 'text-right', iconGap: 'ml-1', tagCorrect: 'الإجابة الصحيحة', tagYours: 'إجابتك',
+            correct: 'إجابة صحيحة! أحسنت.', wrong: 'إجابة خاطئة، والإجابة الصحيحة موضّحة باللون الأخضر.',
+            whyRight: (l) => `لماذا (${l}) هي الإجابة الصحيحة؟`, whyWrong: (l) => `لماذا إجابتك (${l}) خاطئة؟`,
+            scoreSoFar: (c, n) => `نتيجتك حتى الآن: ${c} / ${n}`, locked: 'تم تثبيت الإجابة' };
+        function fbEsc(s) { return String(s); }
+        function quizScoreSoFar() {
+            let answered = 0, correct = 0;
+            quizBank.forEach((it, i) => { if (selectedOptions[i] !== null) { answered++; if (selectedOptions[i] === it.correctIndex) correct++; } });
+            return { answered, correct };
+        }
+        function buildChoicesHtml(qData, qIdx) {
+            const picked = selectedOptions[qIdx];
+            const locked = picked !== null;
+            let html = '';
+            qData.choices.forEach((cText, i) => {
+                const isCorrect = i === qData.correctIndex;
+                const isPicked = picked === i;
+                let box = 'border-beschool-border hover:bg-slate-50 font-medium cursor-pointer';
+                let circle = 'bg-white text-beschool-slate border-slate-300';
+                let mark = FB_TXT.letters[i];
+                let tag = '';
+                if (locked) {
+                    if (isCorrect) {
+                        box = 'border-emerald-500 bg-emerald-50 font-black ring-1 ring-emerald-500 cursor-default';
+                        circle = 'bg-emerald-600 text-white border-emerald-600';
+                        mark = '<i class="fa-solid fa-check"></i>';
+                        tag = `<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">${FB_TXT.tagCorrect}</span>`;
+                    } else if (isPicked) {
+                        box = 'border-rose-500 bg-rose-50 font-black ring-1 ring-rose-500 cursor-default';
+                        circle = 'bg-rose-600 text-white border-rose-600';
+                        mark = '<i class="fa-solid fa-xmark"></i>';
+                        tag = `<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">${FB_TXT.tagYours}</span>`;
+                    } else {
+                        box = 'border-beschool-border bg-white opacity-60 font-medium cursor-default';
+                    }
+                }
+                html += `
+                    <div ${locked ? '' : `onclick="pickQuizAnswer(${i})"`} class="p-3 sm:p-3.5 rounded-xl border ${box} transition flex items-center gap-3 ${FB_TXT.align}">
+                        <div class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold ${circle} shrink-0">${mark}</div>
+                        <span class="flex-1 text-xs sm:text-sm text-beschool-navy leading-relaxed">${cText}</span>
+                        ${tag}
+                    </div>`;
+            });
+            return html;
+        }
+        function whyRight(qData) { return (qData.why && qData.why[qData.correctIndex]) || qData.hint; }
+        function whyWrong(qData, i) { return (qData.why && qData.why[i]) || ''; }
+        function buildFeedbackHtml(qData, qIdx) {
+            const picked = selectedOptions[qIdx];
+            if (picked === null) return '';
+            const ok = picked === qData.correctIndex;
+            const s = quizScoreSoFar();
+            const L = FB_TXT.letters;
+            const wrongWhy = ok ? '' : whyWrong(qData, picked);
+            return `
+                <div id="quizFeedback" class="fb-pop p-3.5 sm:p-4 rounded-xl border-2 ${ok ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'} space-y-2.5 ${FB_TXT.align}">
+                    <div class="flex items-center gap-2 font-black text-sm sm:text-base ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                        <i class="fa-solid ${ok ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-lg"></i>
+                        <span>${ok ? FB_TXT.correct : FB_TXT.wrong}</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="block text-emerald-800 mb-0.5"><i class="fa-solid fa-check ${FB_TXT.iconGap}"></i>${FB_TXT.whyRight(L[qData.correctIndex])}</strong>
+                        ${whyRight(qData)}
+                    </div>
+                    ${!ok ? `<div class="p-2.5 rounded-lg bg-white border border-rose-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="block text-rose-800 mb-0.5"><i class="fa-solid fa-xmark ${FB_TXT.iconGap}"></i>${FB_TXT.whyWrong(L[picked])}</strong>
+                        ${wrongWhy}
+                    </div>` : ''}
+                    <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500 pt-0.5">
+                        <span><i class="fa-solid fa-star text-amber-500 ${FB_TXT.iconGap}"></i>${FB_TXT.scoreSoFar(s.correct, s.answered)}</span>
+                        <span><i class="fa-solid fa-lock ${FB_TXT.iconGap}"></i>${FB_TXT.locked}</span>
+                    </div>
+                </div>`;
+        }
+        function pickQuizAnswer(choiceIdx) {
+            if (selectedOptions[curQIdx] !== null) return;
+            selectedOptions[curQIdx] = choiceIdx;
+            renderQuestion();
+            const fb = document.getElementById('quizFeedback');
+            if (fb) {
+                const r = fb.getBoundingClientRect();
+                if (r.bottom > window.innerHeight) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        function navStateClass(idx) {
+            const a = selectedOptions[idx];
+            if (a === null) return null;
+            return a === quizBank[idx].correctIndex
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-300 font-black'
+                : 'bg-rose-50 text-rose-700 border-rose-300 font-black';
+        }
+        function reviewExplainHtml(qItem, idx) {
+            const a = selectedOptions[idx];
+            let h = `<span class="block">${whyRight(qItem)}</span>`;
+            if (a !== null && a !== qItem.correctIndex && whyWrong(qItem, a)) {
+                h += `<span class="block mt-1.5 text-rose-700"><strong>${FB_TXT.whyWrong(FB_TXT.letters[a])}</strong> ${whyWrong(qItem, a)}</span>`;
+            }
+            return h;
+        }
+        document.head.insertAdjacentHTML('beforeend', '<style>@keyframes fbPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.fb-pop{animation:fbPop .25s ease-out}</style>');
+        // ===== end instant feedback =====
+
+        let curQIdx = 0;
+        let selectedOptions = new Array(quizBank.length).fill(null);
+
+        function renderQuickNav() {
+            const container = document.getElementById('quickNavGrid');
+            if (!container) return;
+
+            let gridHtml = '';
+            let answeredCount = 0;
+
+            quizBank.forEach((_, idx) => {
+                const isCurrent = curQIdx === idx;
+                const isAnswered = selectedOptions[idx] !== null;
+                if (isAnswered) answeredCount++;
+
+                let stateClass = 'bg-white text-beschool-slate border-slate-200 hover:border-beschool-orange';
+                if (isAnswered) {
+                    stateClass = navStateClass(idx);
+                }
+                if (isCurrent) {
+                    stateClass = 'bg-beschool-orange text-white border-beschool-orange ring-2 ring-orange-200 font-black';
+                }
+
+                gridHtml += `
+                    <button onclick="jumpToQuestion(${idx})" class="h-7 rounded-lg border text-[11px] flex items-center justify-center transition ${stateClass}">
+                        ${idx + 1}
+                    </button>
+                `;
+            });
+
+            container.innerHTML = gridHtml;
+            const badge = document.getElementById('quizAnsweredBadge');
+            if (badge) {
+                badge.innerText = `تمت الإجابة: ${answeredCount} / ${quizBank.length}`;
+            }
+        }
+
+        function jumpToQuestion(targetIndex) {
+            curQIdx = targetIndex;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qData = quizBank[curQIdx];
+            document.getElementById('activeQIndex').innerText = curQIdx + 1;
+            document.getElementById('totalQCount').innerText = quizBank.length;
+
+            renderQuickNav();
+
+            let typeBadgeColor = 'bg-orange-100 text-beschool-orange border-orange-200';
+            if (qData.type.includes('بما تفسر')) typeBadgeColor = 'bg-blue-100 text-blue-700 border-blue-200';
+            if (qData.type.includes('فكر كمهندس')) typeBadgeColor = 'bg-purple-100 text-purple-700 border-purple-200';
+            if (qData.type.includes('أسئلة التقييمات')) typeBadgeColor = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            if (qData.type.includes('الكتاب المدرسي')) typeBadgeColor = 'bg-amber-100 text-amber-800 border-amber-200';
+
+            const choicesHtml = buildChoicesHtml(qData, curQIdx);
+
+            document.getElementById('quizContainer').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black px-2.5 py-0.5 rounded-md border ${typeBadgeColor}">
+                            <i class="fa-solid fa-tag ml-1"></i> نوع السؤال: ${qData.type}
+                        </span>
+                    </div>
+
+                    <h4 class="text-sm sm:text-base font-black text-beschool-navy leading-relaxed pt-1 text-right">
+                        ${curQIdx + 1}. ${qData.q}
+                    </h4>
+                    
+                    <div class="space-y-2 pt-1">${choicesHtml}</div>
+                    ${buildFeedbackHtml(qData, curQIdx)}
+                    
+                    <div id="quizAlert" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold text-right">
+                        <i class="fa-solid fa-circle-exclamation ml-1"></i> يُرجى اختيار إجابة للمتابعة!
+                    </div>
+                </div>
+            `;
+
+            const prevBtn = document.getElementById('btnPrevQ');
+            if (curQIdx > 0) prevBtn.classList.remove('hidden');
+            else prevBtn.classList.add('hidden');
+
+            const nextBtn = document.getElementById('btnNextQ');
+            if (curQIdx === quizBank.length - 1) {
+                nextBtn.innerHTML = `<span>إنهاء وحساب النتيجة</span> <i class="fa-solid fa-check-double mr-1"></i>`;
+            } else {
+                nextBtn.innerHTML = `<span>السؤال التالي</span> <i class="fa-solid fa-arrow-left mr-1"></i>`;
+            }
+        }
+
+        /* hints removed: instant feedback now shown after each answer */
+
+        function nextQuestion() {
+            if (selectedOptions[curQIdx] === null) {
+                const alrt = document.getElementById('quizAlert');
+                if (alrt) alrt.classList.remove('hidden');
+                return;
+            }
+            if (curQIdx < quizBank.length - 1) {
+                curQIdx++;
+                renderQuestion();
+            } else {
+                finalizeQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (curQIdx > 0) {
+                curQIdx--;
+                renderQuestion();
+            }
+        }
+
+        function finalizeQuiz() {
+            let score = 0;
+            quizBank.forEach((item, idx) => {
+                if (selectedOptions[idx] === item.correctIndex) {
+                    score++;
+                }
+            });
+
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('btnPrevQ').classList.add('hidden');
+            document.getElementById('btnNextQ').classList.add('hidden');
+
+            const scoreBox = document.getElementById('quizScoreboard');
+            scoreBox.classList.remove('hidden');
+
+            const percent = Math.round((score / quizBank.length) * 100);
+            document.getElementById('quizScoreText').innerHTML = `
+                حصلت على <span class="text-beschool-orange text-lg font-black">${score} من أصل ${quizBank.length}</span> بنسبة <span class="text-emerald-600 text-lg font-black">${percent}%</span>.
+            `;
+
+            const statsElem = document.getElementById('quizStatsDetails');
+            if (statsElem) {
+                statsElem.innerText = `الإجابات الصحيحة: ${score} | غير الصحيحة أو المتروكة: ${quizBank.length - score}`;
+            }
+
+            applyTargetedFeedback(percent);
+            renderDetailedReview();
+
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function applyTargetedFeedback(percent) {
+            const card = document.getElementById('motivationCard');
+            const iconContainer = document.getElementById('scoreIconContainer');
+            if (!card) return;
+
+            const name = currentStudentName || "يا بطل";
+
+            if (percent >= 95) {
+                iconContainer.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-right space-y-2 shadow-xs";
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 text-emerald-800 font-black text-sm sm:text-base">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                        <span>التقدير: ممتاز (فوق 95%)</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed font-bold">
+                        أحسنت يا ${name}، مجهود ممتاز وتركيز واضح في حل الأسئلة غير المباشرة وفهم عميق لأدوار HTML وCSS وJavaScript وHTML الدلالية والتصميم المتجاوب وأطر العمل. حافظ على هذا المستوى الرائع دائماً.
+                    </p>
+                `;
+            } else if (percent >= 90) {
+                iconContainer.className = "w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-blue-50 border-2 border-blue-400 text-right space-y-2 shadow-xs";
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 text-blue-800 font-black text-sm sm:text-base">
+                        <i class="fa-solid fa-award text-blue-600 text-lg"></i>
+                        <span>التقدير: جيد جداً (من 90% إلى 94%)</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-blue-950 leading-relaxed font-bold">
+                        أداء طيب يا ${name}، إجاباتك تدل على استيعابك للمفاهيم الأساسية لأساسيات تقنية الواجهة الأمامية. راجع النقاط البسيطة التي أخطأت فيها في القائمة بالأسفل لتصل للدرجة الكاملة.
+                    </p>
+                `;
+            } else {
+                iconContainer.className = "w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto shadow-sm";
+                iconContainer.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                card.className = "max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-right space-y-2 shadow-xs";
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 text-amber-900 font-black text-sm sm:text-base">
+                        <i class="fa-solid fa-circle-exclamation text-amber-600 text-lg"></i>
+                        <span>النتيجة: أقل من 90% — محتاج تذاكر تاني</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-950 leading-relaxed font-bold">
+                        يا ${name}، الأسئلة كانت محتاجة تركيز وفهم دقيق، والنتيجة بتوضح إنك محتاج تراجع الشرح بتركيز أكبر وتفهم الفرق بين البنية والمظهر والسلوك، وفوائد HTML الدلالية، ومعنى التصميم المتجاوب، والفرق بين React وVue وNext.js. راجع مراجعة الأسئلة بالأسفل وأعد الاختبار لتثبيت المعلومة.
+                    </p>
+                `;
+            }
+        }
+
+        function renderDetailedReview() {
+            const container = document.getElementById('quizReviewList');
+            if (!container) return;
+
+            let reviewHtml = '';
+
+            quizBank.forEach((qItem, idx) => {
+                const userChoiceIdx = selectedOptions[idx];
+                const isCorrect = userChoiceIdx === qItem.correctIndex;
+                const wasAnswered = userChoiceIdx !== null;
+
+                const statusBadge = isCorrect
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check text-emerald-600"></i> إجابة صحيحة</span>'
+                    : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800 border border-rose-200"><i class="fa-solid fa-circle-xmark text-rose-600"></i> إجابة خاطئة</span>';
+
+                const borderCardClass = isCorrect
+                    ? 'border-emerald-200 bg-white'
+                    : 'border-rose-200 bg-rose-50/20';
+
+                const userChoiceText = wasAnswered
+                    ? qItem.choices[userChoiceIdx]
+                    : 'لم تجب على هذا السؤال';
+
+                const correctAnswerText = qItem.choices[qItem.correctIndex];
+
+                reviewHtml += `
+                    <div class="p-4 rounded-xl border ${borderCardClass} text-xs sm:text-sm space-y-2.5 text-right transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                            <span class="font-black text-beschool-navy">السؤال ${idx + 1}: ${qItem.type}</span>
+                            ${statusBadge}
+                        </div>
+                        
+                        <p class="font-bold text-beschool-slate leading-relaxed">
+                            ${qItem.q}
+                        </p>
+
+                        <div class="space-y-1.5 pt-1">
+                            <div class="p-2.5 rounded-lg ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                                <strong>إجابتك:</strong> ${userChoiceText}
+                            </div>
+                            
+                            ${!isCorrect ? `
+                                <div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">
+                                    <strong>الإجابة الصحيحة المعتمدة:</strong> ${correctAnswerText}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] leading-relaxed">
+                            <strong class="text-beschool-navy block mb-0.5"><i class="fa-regular fa-lightbulb text-amber-500 ml-1"></i> التوضيح العلمي:</strong>
+                            ${reviewExplainHtml(qItem, idx)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = reviewHtml;
+        }
+
+        function resetQuizEngine() {
+            curQIdx = 0;
+            selectedOptions = new Array(quizBank.length).fill(null);
+            document.getElementById('quizScoreboard').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('btnNextQ').classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 350, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            try { detectEgyptianVoiceL33(); } catch (e) { }
+            try { renderFlashcards(); } catch (e) { }
+            try { renderTaq(); } catch (e) { }
+            try { renderLayers(); } catch (e) { }
+            try { setSemMode('div'); } catch (e) { }
+            try { renderDevice(); } catch (e) { }
+            try { updateComponents(); } catch (e) { }
+            try { renderQuestion(); } catch (e) { }
+        };
+    </script>
+</body>
+</html>
